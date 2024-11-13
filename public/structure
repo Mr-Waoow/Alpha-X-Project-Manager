@@ -1,0 +1,73 @@
+src/
+│
+├── app/
+│   ├── core/               # Singleton services, guards, interceptors
+│   │   ├── guards/         # Route guards (e.g., AuthGuard)
+│   │   ├── interceptors/   # HTTP interceptors (e.g., JWT token handling)
+│   │   ├── services/       # Core services (e.g., AuthService, ApiService)
+│   │   ├── core.module.ts  # Core module definition
+│   │   └── index.ts
+│   │
+│   ├── shared/             # Reusable components, directives, and pipes
+│   │   ├── components/     # Shared components (e.g., Navbar, Footer)
+│   │   ├── directives/     # Shared directives
+│   │   ├── pipes/          # Shared pipes (e.g., currency formatting)
+│   │   ├── models/         # Shared interfaces and types (e.g., Product, User)
+│   │   ├── shared.module.ts# Shared module definition
+│   │   └── index.ts
+│   │
+│   ├── features/           # Feature modules
+│   │   ├── home/           # Home page module (e.g., landing page)
+│   │   │   ├── components/ # Home-specific components
+│   │   │   ├── services/   # Home-specific services
+│   │   │   ├── home-routing.module.ts
+│   │   │   └── home.module.ts
+│   │   │
+│   │   ├── product/        # Product module (for product listing, detail)
+│   │   │   ├── components/ # Product-specific components (e.g., ProductList, ProductDetail)
+│   │   │   ├── services/   # Product-specific services (e.g., ProductService)
+│   │   │   ├── models/     # Product-specific models (e.g., Product interface)
+│   │   │   ├── product-routing.module.ts
+│   │   │   └── product.module.ts
+│   │   │
+│   │   ├── cart/           # Cart module (shopping cart management)
+│   │   │   ├── components/ # Cart components (e.g., CartSummary, CheckoutForm)
+│   │   │   ├── services/   # Cart-related services (e.g., CartService)
+│   │   │   ├── cart-routing.module.ts
+│   │   │   └── cart.module.ts
+│   │   │
+│   │   ├── auth/           # Authentication module (e.g., login, register)
+│   │   │   ├── components/ # Auth-specific components (LoginForm, RegisterForm)
+│   │   │   ├── services/   # Auth-related services (e.g., AuthService)
+│   │   │   ├── auth-routing.module.ts
+│   │   │   └── auth.module.ts
+│   │   │
+│   │   ├── user/           # User profile and account management
+│   │   │   ├── components/ # User-specific components (e.g., UserProfile, UserOrders)
+│   │   │   ├── services/   # User-specific services (e.g., UserService)
+│   │   │   ├── user-routing.module.ts
+│   │   │   └── user.module.ts
+│   │   │
+│   │   └── ...             # Other feature modules
+│   │
+│   ├── assets/             # Static assets (images, fonts, etc.)
+│   │   ├── images/
+│   │   ├── fonts/
+│   │   ├── styles/         # Global SCSS/CSS files
+│   │   └── ...
+│   │
+│   ├── environments/       # Configuration files for different environments
+│   │   ├── environment.prod.ts
+│   │   └── environment.ts
+│   │
+│   ├── app-routing.module.ts # Root routing module
+│   ├── app.component.ts      # Root component
+│   └── app.module.ts         # Root module definition
+│
+├── assets/                 # Public assets (copied directly to build folder)
+│   ├── images/
+│   └── styles/
+│
+├── index.html              # Main HTML entry point
+├── styles.scss             # Global styles
+└── main.ts                 # Angular main entry point
