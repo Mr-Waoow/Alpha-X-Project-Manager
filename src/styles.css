@@ -1,1 +1,27 @@
-/* You can add global styles to this file, and also import other style files */
+:root{
+  --primary: #007bff;
+  --secondary: #6c757d;
+  --success: #28a745;
+  --info: #17a2b8;
+  --warning: #ffc107;
+  --danger: #dc3545;
+  --light: #f8f9fa;
+  --dark: #343a40;
+  --white: #fff;
+  --hov-primary: #0056b3;
+  --hov-secondary: #545b62;
+  --hov-success: #218838;
+  --hov-info: #138496;
+  --hov-warning: #d39e00;
+  --hov-danger: #c82333;
+  --hov-light: #e2e6ea;
+  --hov-dark: #23272b;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--dark);
+  background-color: var(--white);
+}

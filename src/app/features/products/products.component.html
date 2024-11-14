@@ -1,0 +1,73 @@
+<section>
+  <div class="container">
+    <div class="products">
+      <div class="row">
+        <div class="section-title">
+          <h4>Products List</h4>
+          <div class="viwe-buttons">
+            <button (click)="this.gridView()" class="{{this.isGridView? 'active':''}}">
+              <fa-icon [icon]="faGrip"></fa-icon>
+            </button>
+            <button (click)="this.listView()" class="{{!this.isGridView? 'active':''}}">
+              <fa-icon [icon]="faList"></fa-icon>
+            </button>
+          </div>
+        </div>
+        <div class="filter">
+          <label for="filterBy">Filter By</label>
+          <input id="filterBy" type="text" class="form-control" placeholder="Whate do you want to filter with?">
+        </div>
+      </div>
+      <div class="{{!this.isGridView && (this.windowWidth > 767) ? 'grid-table shadow':''}}">
+        <div class="grid-table-head">
+          <div class="d-flex align-items-center gap-5">
+            <a class="btn btn-primary"> Hide Image </a>
+            <span>Product</span>
+          </div>
+          <div>
+            <span class="code">Code</span>
+            <span class="available">Available</span>
+            <span class="price">Price</span>
+            <span class="rating">Rating</span>
+          </div>
+        </div>
+        <div class="grid-table-body">
+          <div *ngFor="let dataCenterProxy of this.dataCenterProxies"
+            class="grid-table-row {{this.isGridView? 'shadow':''}}">
+            <div class="grid-table-cell-l">
+              <div class="d-flex gap-3">
+                <span class="icon">
+                  <img class="icon-img" src="assets/lib/flag_icons_main/flags/4x3/{{dataCenterProxy.icon}}.svg"
+                    alt="{{dataCenterProxy.name}}">
+                </span>
+                <span>{{dataCenterProxy.name}}</span>
+              </div>
+            </div>
+            <div class="grid-table-cell-r">
+              <div class="buy-buttons">
+                <a class="btn btn-primary py-2 px-4" href="">buy</a>
+                <a class="btn btn-soft-dark py-2 px-4" href="">Request test</a>
+              </div>
+              <div class="code">
+                <span class="label">code</span>
+                <span>{{dataCenterProxy.dataCenterOnlineIPs}} IP</span>
+              </div>
+              <div class="available">
+                <span class="label">available</span>
+                <span>{{dataCenterProxy.dataCenterThreads}}</span>
+              </div>
+              <div class="price">
+                <span class="label">price</span>
+                <span>{{dataCenterProxy.priceDataCenter[2] | currency: 'USD'}}</span>
+              </div>
+              <div class="rating">
+                <span class="label">rating</span>
+                <span>{{dataCenterProxy.priceDataCenter[2] | currency: 'USD'}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

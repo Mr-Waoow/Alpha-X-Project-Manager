@@ -3,11 +3,11 @@ import { faList, faGrip } from '@fortawesome/free-solid-svg-icons';
 import { DataService } from '../../core/services/data.service';
 
 @Component({
-  selector: 'app-products-list',
-  templateUrl: './products-list.component.html',
-  styleUrl: './products-list.component.css'
+  selector: 'x-products',
+  templateUrl: './products.component.html',
+  styleUrl: './products.component.css'
 })
-export class ProductsListComponent implements OnInit {
+export class ProductsComponent implements OnInit {
   faList = faList;
   faGrip = faGrip;
   isGridView = false;
@@ -40,3 +40,4 @@ export class ProductsListComponent implements OnInit {
     this.isGridView = false;
   }
 }
+
