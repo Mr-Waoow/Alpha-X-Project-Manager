@@ -1,6 +1,8 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
   <div class="container">
-    <a class="navbar-brand" href="#">Navbar</a>
+    <a class="navbar-brand" href="#">
+      <img src="/images/logo/logo.png" alt="logo" width="180" class="d-inline-block align-text-top">
+    </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -16,6 +18,16 @@
           <a class="nav-link" href="#">Pricing</a>
         </li>
       </ul>
+    <mat-form-field>
+      <mat-label>Language</mat-label>
+      <mat-select [(ngModel)]="selectedLang">
+        <mat-option *ngFor="let language of this.translateGetLangs" [value]="language">
+          <img src="/images/flags/{{language === 'ar' ? 'eg' : 'us'}}.svg" alt="{{ language === 'ar' ? 'العربية' : 'English' }}">
+          {{ language === 'ar' ? 'العربية' : 'English' }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
     </div>
   </div>
 </nav>

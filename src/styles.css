@@ -1,27 +1,131 @@
 :root{
-  --primary: #007bff;
-  --secondary: #6c757d;
+  --primary: #cd1d2a;
+  --soft-primary: #cd1d2a1a;
+  --light-primary: #c25960;
   --success: #28a745;
   --info: #17a2b8;
   --warning: #ffc107;
-  --danger: #dc3545;
-  --light: #f8f9fa;
-  --dark: #343a40;
+  --danger: #f82237;
+  --light: #f6f5f6;
+  --dark: #2b2829;
+  --soft-dark: #2b28291a;
   --white: #fff;
-  --hov-primary: #0056b3;
-  --hov-secondary: #545b62;
+  --hov-primary: #b21d27;
   --hov-success: #218838;
   --hov-info: #138496;
   --hov-warning: #d39e00;
-  --hov-danger: #c82333;
-  --hov-light: #e2e6ea;
-  --hov-dark: #23272b;
+  --hov-danger: #d21f2e;
+  --hov-light: #e8e9ea;
+  --hov-dark: #1f1f1f;
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --border-radius: 0.25rem;
+  --transition: all 0.3s ease;
+  --max-width: 1200px;
+  --fixed-width: 700px;
+  --small-width: 500px;
+  --big-width: 900px;
+  --small-padding: 0.5rem;
+  --medium-padding: 1rem;
+  --big-padding: 2rem;
+  --small-margin: 0.5rem;
+  --medium-margin: 1rem;
+  --big-margin: 2rem;
+  --small-font: 0.8rem;
+  --medium-font: 1rem;
+  --big-font: 1.2rem;
+  --small-line: 1.4;
+  --medium-line: 1.6;
+  --big-line: 1.8;
+  --small-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --medium-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --big-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-body {
-  font-family: 'Roboto', sans-serif;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--dark);
-  background-color: var(--white);
+section {
+  min-height: 60vh;
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* select Languages */
+.mat-mdc-form-field {
+  width: 6rem;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: transparent !important;
+}
+
+.mat-mdc-text-field-wrapper {
+padding: 0 10px !important;
+}
+
+.mat-mdc-form-field div {
+  font-size: 14px !important;
+}
+.mdc-floating-label {
+  font-size: 11px !important;
+
+}
+.mdc-floating-label.mat-mdc-floating-label.mdc-floating-label--float-above,
+.mdc-floating-label.mat-mdc-floating-label.mdc-floating-label--float-above + .mat-mdc-select .mat-mdc-select-arrow {
+color: var(--primary) !important;
+}
+
+.mat-mdc-option {
+  justify-content: space-between !important;
+  padding: 0 10px !important;
+}
+
+.mat-mdc-option.mdc-list-item--selected.mat-mdc-option-active {
+  background-color: var(--soft-primary) !important;
+}
+
+.mat-mdc-option.mdc-list-item--selected.mat-mdc-option-active > *,
+.mat-mdc-option.mdc-list-item--selected.mat-mdc-option-active .mat-pseudo-checkbox-minimal.mat-pseudo-checkbox-checked::after {
+  color: var(--light) !important;
+}
+
+.mat-pseudo-checkbox-minimal.mat-pseudo-checkbox-checked::after {
+  width:10px !important;
+}
+
+.mat-mdc-option > * {
+  margin: 0 !important;
+}
+
+.mat-mdc-option > span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 13px !important;
+}
+
+.mat-mdc-option > span img {
+  width: 1rem;
+}
+
+.mdc-line-ripple::after {
+border-bottom-color: var(--primary) !important;
+}
+
+.mat-mdc-form-field-subscript-wrapper.mat-mdc-form-field-bottom-align{
+  display: none;
+}
+
+.btn-primary {
+  background-color: var(--primary) !important;
+  color: var(--light) !important;
+  border: 1px solid var(--primary) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--hov-primary) !important;
+  border: 1px solid var(--hov-primary) !important;
+}
+
+.btn-primary:active {
+  background-color: var(--primary) !important;
+  border: 1px solid var(--primary) !important;
 }

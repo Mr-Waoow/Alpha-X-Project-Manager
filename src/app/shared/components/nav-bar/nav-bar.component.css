@@ -1,0 +1,26 @@
+nav {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-item .nav-link {
+  font-weight: 600;
+}
+
+.nav-item .nav-link.active {
+  color: var(--primary);
+}
+
+.nav-item .nav-link:hover {
+  color: var(--hov-primary);
+}
+
+#navbarNav {
+  justify-content: space-between;
+}
+
+@media screen and (max-width: 992px) {
+  #navbarNav.show {
+    display: flex;
+    align-items: start;
+  }
+}

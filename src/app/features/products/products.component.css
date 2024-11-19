@@ -37,6 +37,10 @@ span {
   text-wrap: nowrap;
 }
 
+img {
+  width: 100%;
+}
+
 .viwe-buttons {
   display: flex;
   align-items: center;
@@ -50,10 +54,10 @@ span {
   width: 2.5rem;
   height: 2.5rem;
   text-align: center;
-  border: 1px solid var(--secondary);
+  border: 1px solid var(--dark);
   border-radius: 0.2rem;
   background-color: var(--white);
-  color: var(--secondary);
+  color: var(--dark);
   cursor: pointer;
   opacity: 0.5;
   -o-transition: all 0.4s ease;
@@ -80,9 +84,9 @@ span {
   display: -ms-flexbox;
   display: flex;
   flex-direction: row;
-  height: 60px;
-  color: var(--tertiary);
-  background-color: var(--secondary);
+ padding: 1rem 0rem;
+  color: var(--light);
+  background-color: var(--dark);
   -webkit-box-orient: horizontal;
   -webkit-box-direction: normal;
   -ms-flex-direction: row;
@@ -114,28 +118,47 @@ span {
 
 .grid-table-head>div:first-child {
   width: 280px;
-  padding-left: 55px;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  -webkit-box-flex: 0;
-  -ms-flex: 0 0 auto;
-  flex: 0 0 auto;
 }
+
+.grid-table-head>div:first-child {
+  display: flex;
+  align-items: center;
+  padding-inline-start: 1rem;
+  gap: 1rem;
+  justify-content: start;
+}
+
+.grid-table-cell-l>div:first-child,
+.grid-table-head>div:first-child>.btn:first-child {
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-table-cell-l>div:first-child img {
+  width: 100%;
+  height: 100%;
+}
+
+.grid-table .grid-table-cell-l>div:first-child {
+  padding: 0;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.grid-table-cell-l>div:first-child {
+  padding: 5px;
+  background-color: var(--white);
+  border-radius: 5px;
+}
+
 
 .grid-table-head>div:last-child {
   -webkit-box-flex: 1;
   -ms-flex: 1 0 auto;
   flex: 1 0 auto;
-}
-
-.grid-table-head>div:first-child span {
-  width: 100%;
-  padding: 0;
-  text-align: left;
-  -webkit-box-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
 }
 
 .grid-table-head>div:last-child span {
@@ -210,9 +233,9 @@ span {
   flex: 0 0 20%;
 }
 
+.code,
 .available,
-.threads,
-price,
+.price,
 .rating {
   display: flex;
   flex-direction: column;
@@ -269,7 +292,7 @@ price,
   flex-direction: row;
   width: 100%;
   margin: 0;
-  border-bottom: 1px solid var(--light-quaternary);
+  border-bottom: 1px solid var(--info);
   border-radius: 0;
   background-color: var(--white);
   -webkit-box-shadow: 0 0 0 0 #0000002e;
@@ -288,16 +311,17 @@ price,
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  height: 46px;
-  padding-left: 10px;
-  text-align: left;
-  color: var(--tertiary);
-  background-color: var(--secondary);
-  background: -webkit-gradient(left top, right top, color-stop(0, var(--hov-secondary)), color-stop(100%, var(--secondary)));
-  background: -webkit-linear-gradient(left, var(--hov-secondary) 0, var(--secondary) 100%);
-  background: -o-linear-gradient(left, var(--hov-secondary) 0, var(--secondary) 100%);
-  background: -webkit-gradient(linear, left top, right top, from(var(--hov-secondary)), to(var(--secondary)));
-  background: linear-gradient(to right, var(--hov-secondary) 0, var(--secondary) 100%);
+  gap: 1rem;
+  padding: 1rem 0rem;
+  padding-inline-start: 1rem;
+  justify-content: start;
+  color: var(--light);
+  background-color: var(--dark);
+  background: -webkit-gradient(left top, right top, color-stop(0, var(--hov-dark)), color-stop(100%, var(--dark)));
+  background: -webkit-linear-gradient(left, var(--hov-dark) 0, var(--dark) 100%);
+  background: -o-linear-gradient(left, var(--hov-dark) 0, var(--dark) 100%);
+  background: -webkit-gradient(linear, left top, right top, from(var(--hov-dark)), to(var(--dark)));
+  background: linear-gradient(to right, var(--hov-dark) 0, var(--dark) 100%);
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
@@ -306,14 +330,15 @@ price,
 .grid-table .grid-table-cell-l {
   width: 280px;
   height: 60px;
-  color: var(--secondary);
-  background: var(--tertiary);
+  color: var(--dark);
+  background: var(--light);
 }
 
 .grid-table-cell-r {
   position: relative;
-  padding: 20px 15px 25px;
-  text-align: left;
+  padding: 1rem 0;
+  padding-inline-start: 1rem;
+  justify-content: start;
   background-color: var(--white);
 }
 
@@ -324,11 +349,10 @@ price,
   display: -ms-flexbox;
   display: flex;
   flex-direction: row;
-  height: 60px;
-  padding: 0;
   -webkit-box-flex: 1;
   -ms-flex: 1 0 auto;
   flex: 1 0 auto;
+  padding-inline-start: 0rem;
   -webkit-box-orient: horizontal;
   -webkit-box-direction: normal;
   -ms-flex-direction: row;
@@ -344,7 +368,7 @@ price,
   font-weight: 400;
   margin-bottom: 1rem;
   white-space: nowrap;
-  color: var(--secondary);
+  color: var(--dark);
 }
 
 .grid-table .grid-table-cell-r>div {
@@ -354,19 +378,19 @@ price,
   white-space: nowrap;
 }
 
-.grid-table .grid-table-cell-r .buy-buttons {
+.grid-table .grid-table-cell-r .details-buttons {
   flex-direction: row;
-  justify-content: start;
+  justify-content: center;
 }
 
-.grid-table-cell-r .buy-buttons {
+.grid-table-cell-r .details-buttons {
   opacity: 0;
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: var(--soft-secondary);
+  background-color: var(--soft-dark);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -381,21 +405,22 @@ price,
   z-index: 1;
 }
 
-.grid-table .grid-table-cell-r .buy-buttons .btn {
+.grid-table .grid-table-cell-r .details-buttons .btn {
   width: auto;
 }
 
-.grid-table-cell-r .buy-buttons .btn {
+.grid-table-cell-r .details-buttons .btn {
   width: 100%;
 }
 
-.grid-table-row:hover .online,
-.grid-table-row:hover .threads,
-.grid-table-row:hover .price {
-  opacity: 0.5;
+.grid-table-row:hover .code,
+.grid-table-row:hover .available,
+.grid-table-row:hover .price,
+.grid-table-row:hover .rating {
+  opacity: 0.7;
 }
 
-.grid-table-row:hover .buy-buttons {
+.grid-table-row:hover .details-buttons {
   opacity: 1;
 }
 
