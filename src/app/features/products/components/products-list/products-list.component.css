@@ -330,6 +330,11 @@ img {
   align-items: center;
 }
 
+.grid-table-cell-l span{
+  width: 60%;
+  overflow: hidden;
+}
+
 .grid-table-cell-l:hover {
   color: var(--hov-light);
 }

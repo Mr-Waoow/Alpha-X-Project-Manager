@@ -1,9 +1,10 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './features/home/home.component';
-import { ProductsListComponent } from './features/products/products-list/products-list.component';
 import { ProductsComponent } from './features/products/products.component';
-import { ProductComponent } from './features/products/product/product.component';
+import { productDetailGuard } from './core/guards/product-detail.guard';
+import { ProductDetailComponent } from './features/products/components/product-detail/product-detail.component';
+import { ProductsListComponent } from './features/products/components/products-list/products-list.component';
 
 const routes: Routes = [
   { path: 'home', component: HomeComponent },
@@ -12,7 +13,9 @@ const routes: Routes = [
     component: ProductsComponent,
     children: [
       { path: 'list', component: ProductsListComponent },
-      { path: 'list/:id', component: ProductComponent },
+      { path: 'list/:id',
+        canActivate: [productDetailGuard],
+         component: ProductDetailComponent },
       { path: '', pathMatch: 'full', redirectTo: 'list' },
     ],
   },

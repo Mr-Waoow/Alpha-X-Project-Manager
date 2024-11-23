@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { CookieService } from 'ngx-cookie-service';
-import { DataService } from './core/services/data.service';
+import { SharedStatesService } from './core/services/shared-states.service';
 
 @Component({
   selector: 'x-root',
@@ -17,7 +17,7 @@ export class AppComponent implements OnInit {
   constructor(
     public translateService: TranslateService,
     public cookieService: CookieService,
-    private dataService: DataService
+    private sharedStatesService: SharedStatesService
   ) {
     translateService.addLangs(['en', 'ar']);
   }
@@ -25,13 +25,13 @@ export class AppComponent implements OnInit {
   //Lifecycle hook.
   ngOnInit(): void {
     try {
-      this.dataService.setLanguages(this.translateService.getLangs());
+      this.sharedStatesService.setLanguages(this.translateService.getLangs());
       this.cookieValue = this.cookieService.get('language');
-      this.dataService.getChoosenLang().subscribe({
+      this.sharedStatesService.getChoosenLang().subscribe({
         next: (lang) => {
           this.switchLang(lang);
           if (lang !== '') this.cookieValue = lang;
-          this.dataService.setCookies(this.cookieValue, 'language');
+          this.sharedStatesService.setCookies(this.cookieValue, 'language');
         },
         error: (error) => console.error('Error in getting language', error),
       });

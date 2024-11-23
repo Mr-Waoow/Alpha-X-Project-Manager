@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { DataService } from '../../../core/services/data.service';
+import { SharedStatesService } from '../../services/shared-states.service';
 
 @Component({
   selector: 'x-nav-bar',
@@ -18,11 +18,11 @@ export class NavBarComponent {
   }
 
   //Constructor.
-  constructor(private dataService: DataService) {}
+  constructor(private sharedStatesService:SharedStatesService) {}
   //Lifecycle hook.
 
   ngOnInit(): void {
-    this.dataService.getLanguages().subscribe({
+    this.sharedStatesService.getLanguages().subscribe({
       next: (langs) => {
         this.translateGetLangs = langs;
       },
@@ -31,6 +31,6 @@ export class NavBarComponent {
   }
   //Send Language to parent.
   sendLanguageToParent(lang: string) {
-    this.dataService.setChoosenLang(lang);
+    this.sharedStatesService.setChoosenLang(lang);
   }
 }

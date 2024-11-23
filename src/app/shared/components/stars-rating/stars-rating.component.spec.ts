@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { StarsRatingComponent } from './stars-rating.component';
 
-import { ProductComponent } from './product.component';
 
-describe('ProductComponent', () => {
-  let component: ProductComponent;
-  let fixture: ComponentFixture<ProductComponent>;
+describe('StarsRatingComponent', () => {
+  let component: StarsRatingComponent;
+  let fixture: ComponentFixture<StarsRatingComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ProductComponent]
+      declarations: [StarsRatingComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ProductComponent);
+    fixture = TestBed.createComponent(StarsRatingComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { DataService } from './data.service';
+import { SharedStatesService } from './shared-states.service';
 
-describe('DataService', () => {
-  let service: DataService;
+describe('SharedStatesService', () => {
+  let service: SharedStatesService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(DataService);
+    service = TestBed.inject(SharedStatesService);
   });
 
   it('should be created', () => {

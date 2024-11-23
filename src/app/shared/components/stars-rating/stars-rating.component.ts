@@ -2,11 +2,11 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { faStar } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
-  selector: 'x-star',
-  templateUrl: './star.component.html',
-  styleUrl: './star.component.css'
+  selector: 'x-stars-rating',
+  templateUrl: './stars-rating.component.html',
+  styleUrl: './stars-rating.component.css'
 })
-export class StarComponent implements OnChanges {
+export class StarsRatingComponent implements OnChanges {
   @Input()
   rating!: number;
 cropWidth: number = 75;

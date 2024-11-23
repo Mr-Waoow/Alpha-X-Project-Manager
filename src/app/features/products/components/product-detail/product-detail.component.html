@@ -1,5 +1,5 @@
 <x-preload></x-preload>
-<div *ngIf="product" class="product">
+<div *ngIf="product" class="product-detail">
   <h2 class="section-title">
     {{title}}
   </h2>
@@ -36,7 +36,7 @@
           </div>
           <div class="detail">
             <span>Rating</span>
-            <x-star [rating]="this.product.rating"></x-star>
+            <x-stars-rating [rating]="this.product.rating"></x-stars-rating>
           </div>
         </div>
       </div>

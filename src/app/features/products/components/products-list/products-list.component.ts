@@ -2,11 +2,11 @@ import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { faEyeSlash, faEye, faList, faGrip } from '@fortawesome/free-solid-svg-icons';
 import { CookieService } from 'ngx-cookie-service';
 import { Subscription } from 'rxjs';
-import { IProduct } from '../../../core/interfaces/iproduct';
-import { DataService } from '../../../core/services/data.service';
+import { IProduct } from '../../../../shared/models/iproduct';
+import { ProductService } from '../../services/product.service';
+import { SharedStatesService } from '../../../../core/services/shared-states.service';
 
 @Component({
-  selector: 'x-products-list',
   templateUrl: './products-list.component.html',
   styleUrl: './products-list.component.css'
 })
@@ -34,12 +34,14 @@ export class ProductsListComponent implements OnInit, OnDestroy {
   subscription!: Subscription;
 
   constructor(
-    private dataService: DataService,
+    private productService: ProductService,
+    private sharedStatesService: SharedStatesService,
     public cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    this.subscription = this.dataService.getProducts().subscribe({
+    this.sharedStatesService.setPreviousPage('/home');
+    this.subscription = this.productService.getProducts().subscribe({
       next: (products) => {
         this.products = products;
         this.filteredProducts = this.products;
