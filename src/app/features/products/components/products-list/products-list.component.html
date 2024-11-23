@@ -46,7 +46,7 @@
   </div>
   <div class="grid-table-body">
     <div *ngFor="let product of this.filteredProducts" class="grid-table-row {{this.isGridView? 'shadow':''}}">
-      <div [routerLink]="['/products/list', product.id]" routerLinkActive="router-link-active"  class="grid-table-cell-l">
+      <div [routerLink]="['/products', product.id]" routerLinkActive="router-link-active"  class="grid-table-cell-l">
         <div *ngIf="!isImgHidden">
           <img [src]="product.imageUrl" [alt]="product.name" [title]="product.name">
         </div>

@@ -31,7 +31,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       },
       error: (err) => (this.errorMessage = err),
     });
-    this.sharedStatesService.setPreviousPage('/products/list');
+    this.sharedStatesService.setPreviousPage('/products');
   }
 
   ngOnDestroy(): void {
