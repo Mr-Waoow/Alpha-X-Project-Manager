@@ -11,9 +11,9 @@ import { HomeComponent } from './home/home.component';
     HomeComponent
   ],
   imports: [
-    ProductsModule,
     SharedModule,
-    FeaturesRoutingModule
+    FeaturesRoutingModule,
+    ProductsModule
   ],
   exports: [
     HomeComponent,

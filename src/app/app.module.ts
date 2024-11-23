@@ -14,10 +14,10 @@ import { SharedModule } from './shared/shared.module';
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule,
     CoreModule,
     ProductsModule,
     SharedModule,
+    AppRoutingModule,
   ],
   bootstrap: [AppComponent],
 })

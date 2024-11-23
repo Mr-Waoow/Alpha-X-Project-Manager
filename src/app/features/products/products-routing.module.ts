@@ -11,18 +11,15 @@ const routes: Routes = [
     component: ProductsComponent,
     children: [
       { path: '', component: ProductsListComponent },
-      {
-        path: ':id',
+      { path: ':id',
         canActivate: [productDetailGuard],
-        component: ProductDetailComponent,
-      },
+         component: ProductDetailComponent },
     ],
   },
-  { path: '**', pathMatch: 'full', redirectTo: 'home' },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
-export class ProductsRoutingModule {}
+export class ProductsRoutingModule { }
