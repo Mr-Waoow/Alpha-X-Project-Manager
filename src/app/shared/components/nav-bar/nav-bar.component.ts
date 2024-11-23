@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { DataSharingService } from '../../../core/services/data-sharing.service';
+import { DataService } from '../../../core/services/data.service';
 
 @Component({
   selector: 'x-nav-bar',
@@ -18,24 +18,19 @@ export class NavBarComponent {
   }
 
   //Constructor.
-  constructor(private dataSharingService: DataSharingService) {}
+  constructor(private dataService: DataService) {}
   //Lifecycle hook.
 
   ngOnInit(): void {
-    this.dataSharingService.getLanguages().subscribe({
+    this.dataService.getLanguages().subscribe({
       next: (langs) => {
         this.translateGetLangs = langs;
       },
       error: (error) => console.error('Error in getting languages', error),
     });
-    this.dataSharingService.getCookieValue().subscribe({
-      next: (cookieValue) => {
-      },
-      error: (error) => console.error('Error in getting cookie value', error),
-    });
   }
   //Send Language to parent.
   sendLanguageToParent(lang: string) {
-    this.dataSharingService.setChoosenLang(lang);
+    this.dataService.setChoosenLang(lang);
   }
 }

@@ -1,81 +1,13 @@
-<!-- <x-preload></x-preload> -->
 <section>
   <div class="container">
-    <div *ngIf="products" class="products">
-      <div class="row">
-        <div class="section-title">
-          <h4>{{title}}</h4>
-          <div class="viwe-buttons">
-            <a *ngIf="isGridView" (click)="this.toggleImage()" title="{{isImgHidden? 'Show': 'Hide'}} Images" class="btn btn-primary">
-              <fa-icon *ngIf="!isImgHidden" [icon]="faEye"></fa-icon>
-              <fa-icon *ngIf="isImgHidden" [icon]="faEyeSlash"></fa-icon>
-            </a>
-            <button title="Cards View" (click)="this.gridView()" class="{{this.isGridView? 'active':''}}">
-              <fa-icon [icon]="faGrip"></fa-icon>
-            </button>
-            <button title="Table View" (click)="this.listView()" class="{{!this.isGridView? 'active':''}}">
-              <fa-icon [icon]="faList"></fa-icon>
-            </button>
-          </div>
-        </div>
-        <div class="filter">
-          <label for="filterBy">Filter By</label>
-          <input [(ngModel)]="productsFilter" id="filterBy" type="text" class="form-control" placeholder="Whate do you want to filter with?">
-        </div>
-        <div *ngIf="productsFilter">
-          <h5>
-            searching for: {{productsFilter}}
-          </h5>
-        </div>
+    <div class="content">
+      <div class="d-flex">
+        <a [routerLink]="this.previousPage" routerLinkActive="router-link-active"  class="btn btn-primary d-flex align-items-center py-1 px-2 fw-bold">
+          <i *ngIf="this.language !== 'ar'" class="fs-4 bi bi-arrow-left-short"></i> <i *ngIf="this.language === 'ar'"
+            class="fs-4 bi bi-arrow-right-short"></i> Back </a>
       </div>
-      <div class="{{!this.isGridView && (this.windowWidth > 767) ? 'grid-table shadow':''}}">
-        <div class="grid-table-head">
-          <div>
-            <a (click)="this.toggleImage()" title="{{isImgHidden? 'Show': 'Hide'}} Images"  class="btn btn-primary">
-              <fa-icon *ngIf="!isImgHidden" [icon]="faEye"></fa-icon>
-              <fa-icon *ngIf="isImgHidden" [icon]="faEyeSlash"></fa-icon>
-            </a>
-            <span>Product</span>
-          </div>
-          <div>
-            <span class="code">Code</span>
-            <span class="available">Available</span>
-            <span class="price">Price</span>
-            <span class="rating">Rating</span>
-          </div>
-        </div>
-        <div class="grid-table-body">
-          <div *ngFor="let product of this.filteredProducts" class="grid-table-row {{this.isGridView? 'shadow':''}}">
-            <div class="grid-table-cell-l">
-              <div *ngIf="!isImgHidden">
-                <img [src]="product.imageUrl" [alt]="product.productName" [title]="product.productName">
-              </div>
-              <span>{{product.productName}}</span>
-            </div>
-            <div class="grid-table-cell-r">
-              <div class="details-buttons">
-                <a class="btn btn-primary py-2 px-4" href="">Details</a>
-              </div>
-              <div class="code">
-                <span class="label">Code: </span>
-                <span>{{product.productCode | convertToSpace:'-'}}</span>
-              </div>
-              <div class="available">
-                <span class="label">Available: </span>
-                <span>{{product.releaseDate | date}}</span>
-              </div>
-              <div class="price">
-                <span class="label">price: </span>
-                <span>{{product.price | currency: 'USD' : 'symbol' : '1.2-2'}}</span>
-              </div>
-              <div class="rating">
-                <span class="label">rating: </span>
-                <span>{{product.starRating}}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <!-- <x-products-list></x-products-list> -->
+      <router-outlet></router-outlet>
     </div>
   </div>
 </section>

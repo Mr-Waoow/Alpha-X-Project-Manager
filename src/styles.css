@@ -1,6 +1,6 @@
 :root{
   --primary: #cd1d2a;
-  --soft-primary: #cd1d2a1a;
+  --soft-primary: #ad1e2847 ;
   --light-primary: #c25960;
   --success: #28a745;
   --info: #17a2b8;
@@ -16,7 +16,7 @@
   --hov-warning: #d39e00;
   --hov-danger: #d21f2e;
   --hov-light: #e8e9ea;
-  --hov-dark: #1f1f1f;
+  --hov-dark: #111111;
   --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   --border-radius: 0.25rem;
   --transition: all 0.3s ease;
@@ -48,6 +48,25 @@ section {
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
+.content {
+  background-color: var(--light);
+  border: 1px solid var(--hov-light);
+  border-radius: 5px;
+  margin: 3rem 0;
+  padding: 1rem;
+}
+
+.shadow:hover {
+  -webkit-box-shadow: 0 10px 1em 0px var(--soft-dark) !important;
+  box-shadow: 0 10px 1em 0px var(--soft-dark) !important;
+}
+
+.section-title {
+  display: flex;
+  justify-content: center;
+  text-transform: capitalize;
+  margin-bottom: 1rem;
+}
 /* select Languages */
 .mat-mdc-form-field {
   width: 6rem;

@@ -1,0 +1,77 @@
+
+<x-preload></x-preload>
+<h2 class="section-title">
+  {{title}}
+</h2>
+<div class="inputs">
+  <div class="filter">
+    <label for="filterBy">Filter By</label>
+    <input [(ngModel)]="productsFilter" id="filterBy" type="text" class="form-control"
+      placeholder="Whate do you want to filter with?">
+  </div>
+  <div class="viwe-buttons">
+    <a *ngIf="isGridView" (click)="this.toggleImage()" title="{{isImgHidden? 'Show': 'Hide'}} Images"
+      class="btn btn-primary">
+      <fa-icon *ngIf="!isImgHidden" [icon]="faEye"></fa-icon>
+      <fa-icon *ngIf="isImgHidden" [icon]="faEyeSlash"></fa-icon>
+    </a>
+    <button title="Cards View" (click)="this.gridView()" class="{{this.isGridView? 'active':''}}">
+      <fa-icon [icon]="faGrip"></fa-icon>
+    </button>
+    <button title="Table View" (click)="this.listView()" class="{{!this.isGridView? 'active':''}}">
+      <fa-icon [icon]="faList"></fa-icon>
+    </button>
+  </div>
+</div>
+<div *ngIf="productsFilter">
+  <h5>
+    searching for: {{productsFilter}}
+  </h5>
+</div>
+<div *ngIf="products" class="{{!this.isGridView && (this.windowWidth > 767) ? 'grid-table shadow':''}}">
+  <div class="grid-table-head">
+    <div>
+      <a (click)="this.toggleImage()" title="{{isImgHidden? 'Show': 'Hide'}} Images" class="btn btn-primary">
+        <fa-icon *ngIf="!isImgHidden" [icon]="faEye"></fa-icon>
+        <fa-icon *ngIf="isImgHidden" [icon]="faEyeSlash"></fa-icon>
+      </a>
+      <span class="product-name">Product</span>
+    </div>
+    <div>
+      <span class="code">Code</span>
+      <span class="release-date">Available</span>
+      <span class="price">Price</span>
+      <span class="rating">Rating</span>
+    </div>
+  </div>
+  <div class="grid-table-body">
+    <div *ngFor="let product of this.filteredProducts" class="grid-table-row {{this.isGridView? 'shadow':''}}">
+      <div [routerLink]="['/products/list', product.id]" routerLinkActive="router-link-active"  class="grid-table-cell-l">
+        <div *ngIf="!isImgHidden">
+          <img [src]="product.imageUrl" [alt]="product.name" [title]="product.name">
+        </div>
+        <span>{{product.name}}</span>
+      </div>
+      <div class="grid-table-cell-r">
+        <div class="code">
+          <span class="label">Code: </span>
+          <span>{{product.code | convertToSpace:'-'}}</span>
+        </div>
+        <div class="release-date">
+          <span class="label">Release Date: </span>
+          <span>{{product.releaseDate | date}}</span>
+        </div>
+        <div class="price">
+          <span class="label">price: </span>
+          <span>{{product.price | currency: 'USD' : 'symbol' : '1.2-2'}}</span>
+        </div>
+        <div class="rating">
+          <span class="label">rating: </span>
+          <span class="stars-container">
+            <x-star [rating]="product.rating"></x-star>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

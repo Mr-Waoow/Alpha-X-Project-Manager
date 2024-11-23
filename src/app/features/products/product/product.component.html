@@ -1,0 +1,45 @@
+<x-preload></x-preload>
+<div *ngIf="product" class="product">
+  <h2 class="section-title">
+    {{title}}
+  </h2>
+  <div class="row">
+    <div class="col-md-5">
+      <div class="product-img">
+        <img class="" [src]="this.product.imageUrl" [title]="this.product.name" [alt]="this.product.name">
+      </div>
+    </div>
+    <div class="col-md-7">
+      <div class="product-info">
+        <h3>{{this.product.name}}</h3>
+        <p>{{this.product.description}}</p>
+        <div class="details">
+          <div class="detail">
+            <span>Category</span>
+            <span>{{this.product.category}}</span>
+          </div>
+          <div class="detail">
+            <span>code</span>
+            <span>{{this.product.code | convertToSpace:'-' | uppercase}}</span>
+          </div>
+          <div class="detail">
+            <span>Price</span>
+            <span>{{this.product.price | currency: 'USD' : 'symbol' : '1.2-2'}}</span>
+          </div>
+          <div class="detail">
+            <span>release Date</span>
+            <span>{{this.product.releaseDate | date}}</span>
+          </div>
+          <div class="detail">
+            <span>Quantity</span>
+            <span>{{this.product.quantity}}</span>
+          </div>
+          <div class="detail">
+            <span>Rating</span>
+            <x-star [rating]="this.product.rating"></x-star>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

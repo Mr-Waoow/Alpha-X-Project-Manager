@@ -20,6 +20,10 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { ConvertToSpacePipe } from './shared/pipes/convert-to-space.pipe';
+import { StarComponent } from './shared/components/star/star.component';
+import { ProductsListComponent } from './features/products/products-list/products-list.component';
+import { HomeComponent } from './features/home/home.component';
+import { ProductComponent } from './features/products/product/product.component';
 
 @NgModule({
   declarations: [
@@ -29,6 +33,10 @@ import { ConvertToSpacePipe } from './shared/pipes/convert-to-space.pipe';
     FooterComponent,
     PreloadComponent,
     ConvertToSpacePipe,
+    StarComponent,
+    ProductsListComponent,
+    HomeComponent,
+    ProductComponent,
   ],
   imports: [
     BrowserModule,

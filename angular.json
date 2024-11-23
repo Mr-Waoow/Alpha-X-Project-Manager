@@ -36,6 +36,7 @@
             ],
             "styles": [
               "src/custom-theme.scss",
+              "node_modules/bootstrap-icons/font/bootstrap-icons.min.css",
               {
                 "input": "node_modules/bootstrap/dist/css/bootstrap.min.css",
                 "bundleName": "englishBootstrap"

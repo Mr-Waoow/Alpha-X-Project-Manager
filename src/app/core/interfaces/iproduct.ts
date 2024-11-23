@@ -1,10 +1,12 @@
 export interface IProduct {
-  productId: number;
-  productName: string;
-  productCode: string;
+  id: number;
+  name: string;
+  category: string;
+  quantity: number;
+  code: string;
   releaseDate: Date;
   description: string;
   price: number;
-  starRating: number;
+  rating: number;
   imageUrl: string;
 }

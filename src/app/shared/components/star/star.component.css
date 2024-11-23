@@ -1,0 +1,15 @@
+.crop {
+  overflow: hidden;
+}
+
+div {
+cursor: pointer;
+}
+
+.stars{
+width: 75px;
+}
+.stars > .star{
+  color: #FFD700;
+  font-size: 13px;
+}
