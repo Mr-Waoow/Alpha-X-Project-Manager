@@ -22,7 +22,7 @@ import { CookieService } from 'ngx-cookie-service';
       loader: {
         provide: TranslateLoader,
         useFactory: (http: HttpClient) =>
-          new TranslateHttpLoader(http, './assets/i18n/', '.json'),
+          new TranslateHttpLoader(http, 'assets/i18n/', '.json'),
         deps: [HttpClient],
       },
     }),

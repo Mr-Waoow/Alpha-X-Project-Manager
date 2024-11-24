@@ -7,7 +7,7 @@
     "description": "Leaf rake with 48-inch wooden handle.",
     "price": 19.95,
     "rating": 3.2,
-    "imageUrl": "/assets/images/products/leaf_rake.png",
+    "imageUrl": "assets/images/products/leaf_rake.png",
     "category": "Garden",
     "quantity": 15
   },
@@ -19,7 +19,7 @@
     "description": "15 gallon capacity rolling garden cart",
     "price": 32.99,
     "rating": 4.2,
-    "imageUrl": "/assets/images/products/garden_cart.png",
+    "imageUrl": "assets/images/products/garden_cart.png",
     "category": "Garden",
     "quantity": 10
   },
@@ -31,7 +31,7 @@
     "description": "Curved claw steel hammer",
     "price": 8.9,
     "rating": 4.8,
-    "imageUrl": "/assets/images/products/hammer.png",
+    "imageUrl": "assets/images/products/hammer.png",
     "category": "Tools",
     "quantity": 25
   },
@@ -43,7 +43,7 @@
     "description": "15-inch steel blade hand saw",
     "price": 11.55,
     "rating": 3.7,
-    "imageUrl": "/assets/images/products/saw.png",
+    "imageUrl": "assets/images/products/saw.png",
     "category": "Tools",
     "quantity": 30
   },
@@ -55,7 +55,7 @@
     "description": "Standard two-button video game controller",
     "price": 35.95,
     "rating": 4.6,
-    "imageUrl": "/assets/images/products/xbox-controller.png",
+    "imageUrl": "assets/images/products/xbox-controller.png",
     "category": "Electronics",
     "quantity": 20
   }
