@@ -77,7 +77,7 @@ Contains static files like images, fonts, or JSON configuration.
 Example:
 arduino
 Copy code
-src/assets/
+src/ assets/
 ├── images/
 ├── fonts/
 ├── config.json
