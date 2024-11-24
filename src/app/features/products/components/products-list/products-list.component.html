@@ -12,15 +12,15 @@
       placeholder="{{'products.placeholder' | translate}}">
   </div>
   <div class="viwe-buttons">
-    <a *ngIf="isGridView" (click)="this.toggleImage()" title="{{isImgHidden? ('products.hideImages' | translate): ('products.showImages' | translate)}}"
+    <a *ngIf="isGridView" (click)="this.toggleImage()" title="{{!isImgHidden? ('products.hideImages' | translate): ('products.showImages' | translate)}}"
       class="btn btn-primary">
       <fa-icon *ngIf="!isImgHidden" [icon]="faEye"></fa-icon>
       <fa-icon *ngIf="isImgHidden" [icon]="faEyeSlash"></fa-icon>
     </a>
-    <button title="{{'products.cardViwe' | translate}}" (click)="this.gridView()" class="{{this.isGridView? 'active':''}}">
+    <button title="{{'products.cardsView' | translate}}" (click)="this.gridView()" class="{{this.isGridView? 'active':''}}">
       <fa-icon [icon]="faGrip"></fa-icon>
     </button>
-    <button title="{{'products.tableView'}}" (click)="this.listView()" class="{{!this.isGridView? 'active':''}}">
+    <button title="{{'products.tableView' | translate}}" (click)="this.listView()" class="{{!this.isGridView? 'active':''}}">
       <fa-icon [icon]="faList"></fa-icon>
     </button>
   </div>
@@ -33,7 +33,7 @@
 <div *ngIf="products" class="{{!this.isGridView && (this.windowWidth > 767) ? 'grid-table shadow':''}}">
   <div class="grid-table-head">
     <div>
-      <a (click)="this.toggleImage()" title="{{isImgHidden? ('products.hideImages' | translate): ('products.showImages' | translate)}}" class="btn btn-primary">
+      <a (click)="this.toggleImage()" title="{{!isImgHidden? ('products.hideImages' | translate): ('products.showImages' | translate)}}" class="btn btn-primary">
         <fa-icon *ngIf="!isImgHidden" [icon]="faEye"></fa-icon>
         <fa-icon *ngIf="isImgHidden" [icon]="faEyeSlash"></fa-icon>
       </a>

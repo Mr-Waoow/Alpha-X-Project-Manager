@@ -27,7 +27,7 @@
     "title": "Products List",
     "search": "Search for",
     "placeholder": "Search for products...",
-    "cardViwe": "Card View",
+    "cardsView": "Cards View",
     "tableView": "Table View",
     "hideImages": "Hide Images",
     "showImages": "Show Images",
@@ -48,7 +48,7 @@
   },
   "footer": {
     "title": "Alpha-X Tech",
-    "description": "All rights reserved© 2024 Alpha-X. Designed by.",
+    "text": "All rights reserved© 2024 Alpha-X. Designed by",
     "link": "Mr. Waoow"
   }
 }
