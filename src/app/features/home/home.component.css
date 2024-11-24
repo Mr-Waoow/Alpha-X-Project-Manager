@@ -34,7 +34,7 @@ header {
 
 .bg-img {
   position: absolute;
-  background-image: url('/assets/images/home/alpha-x.png');
+  background-image: url('../../../../public/assets/images/home/alpha-x.png');
   background-size: 100%;
   background-repeat: no-repeat;
   background-position: center;
