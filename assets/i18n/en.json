@@ -1,0 +1,54 @@
+{
+  "navbar": {
+    "home": "Home",
+    "products": "Products",
+    "language": "Language",
+    "arabic": "Arabic",
+    "english": "English",
+    "logout": "Logout",
+    "login": "Login",
+    "register": "Register",
+    "profile": "Profile"
+  },
+  "home": {
+    "slogan": "Alpha-X Tech Company from from invisible to incredible",
+    "title": "Products Manager App",
+    "description": "This app is a simple and easy to use app that helps you to manage your products.",
+    "projectServices": {
+      "1": "Easy to use",
+      "2": "Fast and responsive",
+      "3": "Search for products",
+      "4": "View products",
+      "5": "Add, edit and delete products"
+    },
+    "button": "Get Started"
+  },
+  "products": {
+    "title": "Products List",
+    "search": "Search for",
+    "placeholder": "Search for products...",
+    "cardViwe": "Card View",
+    "tableView": "Table View",
+    "hideImages": "Hide Images",
+    "showImages": "Show Images",
+    "add": "Add Product",
+    "table": {
+      "productName": "Product Name",
+      "quantity": "Quantity",
+      "category": "Category",
+      "description": "Description",
+      "code": "Code",
+      "realeaseDate": "Realease Date",
+      "price": "Price",
+      "rating": "Rating"
+    },
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back"
+  },
+  "footer": {
+    "title": "Alpha-X Tech",
+    "description": "All rights reserved© 2024 Alpha-X. Designed by.",
+    "link": "Mr. Waoow"
+  }
+}
