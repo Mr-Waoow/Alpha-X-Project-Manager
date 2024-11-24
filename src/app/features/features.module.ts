@@ -13,7 +13,7 @@ import { HomeComponent } from './home/home.component';
   imports: [
     SharedModule,
     FeaturesRoutingModule,
-    ProductsModule
+    ProductsModule,
   ],
   exports: [
     HomeComponent,

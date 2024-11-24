@@ -1,12 +1,10 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { CoreModule } from './core/core.module';
 import { ProductsModule } from './features/products/products.module';
-import { SharedModule } from './shared/shared.module';
+import { FeaturesModule } from './features/features.module';
 
 @NgModule({
   declarations: [
@@ -16,7 +14,7 @@ import { SharedModule } from './shared/shared.module';
     BrowserModule,
     CoreModule,
     ProductsModule,
-    SharedModule,
+    FeaturesModule,
     AppRoutingModule,
   ],
   bootstrap: [AppComponent],

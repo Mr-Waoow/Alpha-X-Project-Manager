@@ -1,24 +1,26 @@
 
 <x-preload></x-preload>
 <h2 class="section-title">
-  {{title}}
+  {{'products.title' | translate}}
 </h2>
 <div class="inputs">
-  <div class="filter">
-    <label for="filterBy">Filter By</label>
-    <input [(ngModel)]="productsFilter" id="filterBy" type="text" class="form-control"
-      placeholder="Whate do you want to filter with?">
+  <div class="search">
+    <label for="search">
+      {{'products.search' | translate}}
+    </label>
+    <input [(ngModel)]="productsFilter" id="search" type="text" class="form-control"
+      placeholder="{{'products.placeholder' | translate}}">
   </div>
   <div class="viwe-buttons">
-    <a *ngIf="isGridView" (click)="this.toggleImage()" title="{{isImgHidden? 'Show': 'Hide'}} Images"
+    <a *ngIf="isGridView" (click)="this.toggleImage()" title="{{isImgHidden? ('products.hideImages' | translate): ('products.showImages' | translate)}}"
       class="btn btn-primary">
       <fa-icon *ngIf="!isImgHidden" [icon]="faEye"></fa-icon>
       <fa-icon *ngIf="isImgHidden" [icon]="faEyeSlash"></fa-icon>
     </a>
-    <button title="Cards View" (click)="this.gridView()" class="{{this.isGridView? 'active':''}}">
+    <button title="{{'products.cardViwe' | translate}}" (click)="this.gridView()" class="{{this.isGridView? 'active':''}}">
       <fa-icon [icon]="faGrip"></fa-icon>
     </button>
-    <button title="Table View" (click)="this.listView()" class="{{!this.isGridView? 'active':''}}">
+    <button title="{{'products.tableView'}}" (click)="this.listView()" class="{{!this.isGridView? 'active':''}}">
       <fa-icon [icon]="faList"></fa-icon>
     </button>
   </div>
@@ -31,17 +33,17 @@
 <div *ngIf="products" class="{{!this.isGridView && (this.windowWidth > 767) ? 'grid-table shadow':''}}">
   <div class="grid-table-head">
     <div>
-      <a (click)="this.toggleImage()" title="{{isImgHidden? 'Show': 'Hide'}} Images" class="btn btn-primary">
+      <a (click)="this.toggleImage()" title="{{isImgHidden? ('products.hideImages' | translate): ('products.showImages' | translate)}}" class="btn btn-primary">
         <fa-icon *ngIf="!isImgHidden" [icon]="faEye"></fa-icon>
         <fa-icon *ngIf="isImgHidden" [icon]="faEyeSlash"></fa-icon>
       </a>
-      <span class="product-name">Product</span>
+      <span class="product-name">{{'products.table.productName' | translate}}</span>
     </div>
     <div>
-      <span class="code">Code</span>
-      <span class="release-date">Available</span>
-      <span class="price">Price</span>
-      <span class="rating">Rating</span>
+      <span class="code">{{'products.table.code' | translate}}</span>
+      <span class="release-date">{{'products.table.realeaseDate' | translate}}</span>
+      <span class="price">{{'products.table.price' | translate }}</span>
+      <span class="rating">{{'products.table.rating' | translate}}</span>
     </div>
   </div>
   <div class="grid-table-body">
@@ -54,19 +56,19 @@
       </div>
       <div class="grid-table-cell-r">
         <div class="code">
-          <span class="label">Code: </span>
+          <span class="label">{{'products.table.code' | translate}}: </span>
           <span>{{product.code | convertToSpace:'-'}}</span>
         </div>
         <div class="release-date">
-          <span class="label">Release Date: </span>
+          <span class="label">{{'products.table.realeaseDate' | translate}}: </span>
           <span>{{product.releaseDate | date}}</span>
         </div>
         <div class="price">
-          <span class="label">price: </span>
+          <span class="label">{{'products.table.price' | translate }}: </span>
           <span>{{product.price | currency: 'USD' : 'symbol' : '1.2-2'}}</span>
         </div>
         <div class="rating">
-          <span class="label">rating: </span>
+          <span class="label">{{'products.table.rating' | translate}}: </span>
           <span class="stars-container">
             <x-stars-rating [rating]="product.rating"></x-stars-rating>
           </span>

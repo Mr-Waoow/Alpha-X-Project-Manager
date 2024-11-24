@@ -11,12 +11,10 @@ import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { CookieService } from 'ngx-cookie-service';
-import { FeaturesModule } from '../features/features.module';
 
 @NgModule({
   declarations: [NavBarComponent, FooterComponent],
   imports: [
-    FeaturesModule,
     SharedModule,
     RouterModule,
     NgbModule,
@@ -24,7 +22,7 @@ import { FeaturesModule } from '../features/features.module';
       loader: {
         provide: TranslateLoader,
         useFactory: (http: HttpClient) =>
-          new TranslateHttpLoader(http, 'i18n/', '.json'),
+          new TranslateHttpLoader(http, './i18n/', '.json'),
         deps: [HttpClient],
       },
     }),
@@ -39,7 +37,6 @@ import { FeaturesModule } from '../features/features.module';
     TranslateModule,
     MatFormFieldModule,
     MatSelectModule,
-    FeaturesModule
   ],
 })
 export class CoreModule {}

@@ -16,7 +16,6 @@ export class ProductsListComponent implements OnInit, OnDestroy {
   faList = faList;
   faGrip = faGrip;
   isImgHidden = false;
-  title = 'Products List';
   isGridView = false;
   private _productsFilter = '';
   get productsFilter(): string {

@@ -4,23 +4,25 @@
     <div class="row">
       <div class="col-md-6 col-12">
         <div class="text">
-          <p>Alpha-X Tech Company from from invisible to incredible </p>
-          <h1>Products Manager App</h1>
+          <p>{{'home.slogan'| translate}}</p>
+          <h1>{{'home.title' | translate}}</h1>
           <p>
-            This app is a simple and easy to use app that helps you to manage your products.
+            {{'home.description'| translate}}
           </p>
           <ul>
-            <li>Easy to use</li>
-            <li>Fast and responsive</li>
-            <li>Search for products</li>
-            <li>View products</li>
-            <li>Add, edit and delete products</li>
+            <li>{{'home.projectServices.1' | translate}}</li>
+            <li>{{'home.projectServices.2' | translate}}</li>
+            <li>{{'home.projectServices.3' | translate}}</li>
+            <li>{{'home.projectServices.4' | translate}}</li>
+            <li>{{'home.projectServices.5' | translate}}</li>
           </ul>
-          <a [routerLink]="['/products']" routerLinkActive="router-link-active" class="btn btn-primary">Try it now</a>
+          <a [routerLink]="['/products']" routerLinkActive="router-link-active" class="btn btn-primary">
+            {{'home.button' | translate}}
+          </a>
         </div>
       </div>
       <div class="col-md-6 image">
-        <div class="bg-img"></div>
+        <div title="Alpha-X" class="bg-img"></div>
       </div>
     </div>
   </div>

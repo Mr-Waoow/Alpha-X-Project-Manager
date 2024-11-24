@@ -5,6 +5,7 @@ import { ProductsComponent } from './products.component';
 import { ProductsListComponent } from './components/products-list/products-list.component';
 import { ProductDetailComponent } from './components/product-detail/product-detail.component';
 import { SharedModule } from '../../shared/shared.module';
+import { CoreModule } from '../../core/core.module';
 
 
 @NgModule({
@@ -15,7 +16,11 @@ import { SharedModule } from '../../shared/shared.module';
   ],
   imports: [
     SharedModule,
-    ProductsRoutingModule
+    ProductsRoutingModule,
+    CoreModule
   ],
+  exports: [
+    CoreModule
+  ]
 })
 export class ProductsModule { }

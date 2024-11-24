@@ -4,9 +4,8 @@
       <div class="d-flex">
         <a (click)="this.onBack()" class="btn btn-primary d-flex align-items-center py-1 px-2 fw-bold">
           <i *ngIf="this.language !== 'ar'" class="fs-4 bi bi-arrow-left-short"></i> <i *ngIf="this.language === 'ar'"
-            class="fs-4 bi bi-arrow-right-short"></i> Back </a>
+            class="fs-4 bi bi-arrow-right-short"></i> {{'products.back' | translate}} </a>
       </div>
-      <!-- <x-products-list></x-products-list> -->
       <router-outlet></router-outlet>
     </div>
   </div>

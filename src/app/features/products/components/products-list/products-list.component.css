@@ -6,7 +6,7 @@
   width: 100%;
   margin: 1rem 0;
 }
-.inputs .filter {
+.inputs .search {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -14,13 +14,13 @@
   flex: 1 0 auto;
 }
 
-.filter input {
+.search input {
   width: auto;
   -ms-flex: 1 0 auto;
   flex: 1 0 auto;
 }
 
-.filter label {
+.search label {
   font-size: 16px;
   font-weight: 700;
   -ms-flex: 0 0 auto;
