@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
   <div class="container">
     <a [routerLink]="['/home']" routerLinkActive="router-link-active" class="navbar-brand" href="#">
-      <img src="/images/logo/logo.png" title="Alpha-X" alt="logo" width="180" class="d-inline-block align-text-top">
+      <img src="/assets/images/logo/logo.png" title="Alpha-X" alt="logo" width="180" class="d-inline-block align-text-top">
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -25,7 +25,7 @@
       </mat-label>
       <mat-select [(ngModel)]="selectedLang">
         <mat-option *ngFor="let language of this.translateGetLangs" [value]="language">
-          <img src="/images/flags/{{language === 'ar' ? 'eg' : 'us'}}.svg" alt="{{ language === 'ar' ? ('navbar.arabic' | translate) : ('navbar.english' | translate) }}">
+          <img src="/assets/images/flags/{{language === 'ar' ? 'eg' : 'us'}}.svg" alt="{{ language === 'ar' ? ('navbar.arabic' | translate) : ('navbar.english' | translate) }}">
           {{ language === 'ar' ? ('navbar.arabic' | translate) : ('navbar.english' | translate) }}
         </mat-option>
       </mat-select>
