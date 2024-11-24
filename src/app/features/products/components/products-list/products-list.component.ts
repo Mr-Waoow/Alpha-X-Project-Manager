@@ -35,7 +35,7 @@ export class ProductsListComponent implements OnInit, OnDestroy {
   constructor(
     private productService: ProductService,
     private sharedStatesService: SharedStatesService,
-    public cookieService: CookieService
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
@@ -48,13 +48,13 @@ export class ProductsListComponent implements OnInit, OnDestroy {
       error: (err) => (this.errorMessage = err),
     });
 
-    if (this.cookieService.get('productsView')) {
+    if (this.cookieService.get('cashedProductsView')) {
       this.isGridView =
-        this.cookieService.get('productsView') === 'cards' ? true : false;
+        this.cookieService.get('cashedProductsView') === 'cards' ? true : false;
     }
-    if (this.cookieService.get('imagesState')) {
+    if (this.cookieService.get('cashedImagesState')) {
       this.isImgHidden =
-        this.cookieService.get('imagesState') === 'hidden' ? true : false;
+        this.cookieService.get('cashedImagesState') === 'hidden' ? true : false;
     }
     this.windowWidth = window.innerWidth;
   }
@@ -68,18 +68,18 @@ export class ProductsListComponent implements OnInit, OnDestroy {
 
   gridView() {
     this.isGridView = true;
-    this.cookieService.set('productsView', 'cards', 7);
+    this.cookieService.set('cashedProductsView', 'cards', 7);
   }
 
   listView() {
     this.isGridView = false;
-    this.cookieService.set('productsView', 'table', 7);
+    this.cookieService.set('cashedProductsView', 'table', 7);
   }
 
   toggleImage(): void {
     this.isImgHidden = !this.isImgHidden;
     this.cookieService.set(
-      'imagesState',
+      'cashedImagesState',
       this.isImgHidden ? 'hidden' : 'visibile',
       7
     );

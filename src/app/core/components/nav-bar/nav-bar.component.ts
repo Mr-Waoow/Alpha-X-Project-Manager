@@ -14,7 +14,7 @@ export class NavBarComponent {
   }
   set selectedLang(value: string) {
     this._selectedLang = value;
-    this.sendLanguageToParent(value);
+    this.sharedStatesService.setChoosenLang(value);
   }
 
   //Constructor.
@@ -28,9 +28,5 @@ export class NavBarComponent {
       },
       error: (error) => console.error('Error in getting languages', error),
     });
-  }
-  //Send Language to parent.
-  sendLanguageToParent(lang: string) {
-    this.sharedStatesService.setChoosenLang(lang);
   }
 }

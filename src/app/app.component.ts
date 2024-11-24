@@ -11,12 +11,11 @@ import { SharedStatesService } from './core/services/shared-states.service';
 export class AppComponent implements OnInit {
   //Variables.
   title = 'Alpha-X-Project-Manager';
-  cookieValue!: string;
 
   //Constructor.
   constructor(
-    public translateService: TranslateService,
-    public cookieService: CookieService,
+    private translateService: TranslateService,
+    private cookieService: CookieService,
     private sharedStatesService: SharedStatesService
   ) {
     translateService.addLangs(['en', 'ar']);
@@ -26,24 +25,18 @@ export class AppComponent implements OnInit {
   ngOnInit(): void {
     try {
       this.sharedStatesService.setLanguages(this.translateService.getLangs());
-      this.cookieValue = this.cookieService.get('language');
+      this.translateService.setDefaultLang('en');
       this.sharedStatesService.getChoosenLang().subscribe({
         next: (lang) => {
+          if (lang === null || lang === undefined || lang === '') {
+            if (this.cookieService.check('cashedLanguage'))
+            lang = this.cookieService.get('cashedLanguage');
+          else lang = 'en';
+          }
           this.switchLang(lang);
-          if (lang !== '') this.cookieValue = lang;
-          this.sharedStatesService.setCookies(this.cookieValue, 'language');
         },
         error: (error) => console.error('Error in getting language', error),
       });
-      if (this.cookieValue) {
-        this.translateService.setDefaultLang(this.cookieValue);
-        this.translateService.use(this.cookieValue);
-        this.switchLang(this.cookieValue);
-      } else {
-        this.translateService.setDefaultLang('en');
-        this.translateService.use('en');
-        this.switchLang('en');
-      }
     } catch (error) {
       console.error('Error in languges: ', error);
     }
@@ -51,10 +44,11 @@ export class AppComponent implements OnInit {
 
   //Switch language.
   switchLang(lang: string) {
+    this.sharedStatesService.setCookies(lang, 'language');
     this.translateService.use(lang);
     this.setDirection(lang);
     this.loadCssFile(lang);
-    this.cookieService.set('language', lang, 7);
+    this.cookieService.set('cashedLanguage', lang, 7);
   }
 
   //Set direction.
