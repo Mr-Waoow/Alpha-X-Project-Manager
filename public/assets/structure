@@ -52,7 +52,7 @@ app/shared/
 ├── pipes/
 │   ├── custom-date.pipe.ts
 ├── shared.module.ts
-Why? Provides reusable code for multiple feature modules. Keeps the app DRY (Don't Repeat Yourself).
+Why? Provides reusable code for multiple feature modules. Keeps the app DRY (Don’t Repeat Yourself).
 features/
 Purpose: Houses feature-specific modules and their logic.
 Structure:
@@ -97,7 +97,7 @@ index.html: The main HTML file for bootstrapping the app.
 3. Why This Structure?
 Scalability:
 
-Feature modules ensure that adding new functionality doesn’t clutter the app's main logic.
+Feature modules ensure that adding new functionality doesn’t clutter the app’s main logic.
 Shared modules promote code reuse.
 Maintainability:
 
@@ -111,10 +111,38 @@ Performance:
 
 Lazy-loading modules in the features folder reduces initial load time.
 SharedModule prevents duplication of reusable components and directives.
-Adherence to Angular's Best Practices:
+Adherence to Angular’s Best Practices:
 
 Aligns with Angular’s modular architecture.
 Ensures a clean and professional codebase.
+
+To add Sign Up and Sign In functionality to your Angular application, you should structure your folders based on the feature module principle. This keeps your application organized and scalable.
+
+Recommended Folder Structure
+You can create a dedicated auth (authentication) module and place all related components, services, and files inside it.
+
+plaintext
+Copy code
+src/
+├── app/
+│   ├── features/
+│   │   ├── auth/                <-- New folder for authentication
+│   │   │   ├── components/
+│   │   │   │   ├── sign-up/     <-- Folder for Sign-Up component
+│   │   │   │   │   ├── sign-up.component.ts
+│   │   │   │   │   ├── sign-up.component.html
+│   │   │   │   │   ├── sign-up.component.css
+│   │   │   │   │   └── sign-up.component.spec.ts
+│   │   │   │   ├── sign-in/     <-- Folder for Sign-In component
+│   │   │   │   │   ├── sign-in.component.ts
+│   │   │   │   │   ├── sign-in.component.html
+│   │   │   │   │   ├── sign-in.component.css
+│   │   │   │   │   └── sign-in.component.spec.ts
+│   │   │   ├── services/
+│   │   │   │   ├── auth.service.ts  <-- Service for authentication logic
+│   │   │   │   └── auth.guard.ts    <-- Optional: Route guard for protected routes
+│   │   │   ├── auth.module.ts       <-- Auth module declaration
+│   │   │   └── auth-routing.module.ts  <-- Auth routes configuration
 
 //* old *//
 src/

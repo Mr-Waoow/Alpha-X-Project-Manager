@@ -3,8 +3,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { CoreModule } from './core/core.module';
-import { ProductsModule } from './features/products/products.module';
 import { FeaturesModule } from './features/features.module';
+import { AuthModule } from './features/auth/auth.module';
 
 @NgModule({
   declarations: [
@@ -13,9 +13,9 @@ import { FeaturesModule } from './features/features.module';
   imports: [
     BrowserModule,
     CoreModule,
-    ProductsModule,
     FeaturesModule,
     AppRoutingModule,
+    AuthModule,
   ],
   bootstrap: [AppComponent],
 })

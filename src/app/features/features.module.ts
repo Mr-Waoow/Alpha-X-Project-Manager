@@ -4,6 +4,8 @@ import { FeaturesRoutingModule } from './features-routing.module';
 import { SharedModule } from '../shared/shared.module';
 import { ProductsModule } from './products/products.module';
 import { HomeComponent } from './home/home.component';
+import { AuthModule } from './auth/auth.module';
+import { CoreModule } from '../core/core.module';
 
 
 @NgModule({
@@ -12,12 +14,11 @@ import { HomeComponent } from './home/home.component';
   ],
   imports: [
     SharedModule,
+    CoreModule,
     FeaturesRoutingModule,
     ProductsModule,
+    AuthModule
   ],
-  exports: [
-    HomeComponent,
-    ProductsModule
-  ]
+  exports: []
 })
 export class FeaturesModule { }

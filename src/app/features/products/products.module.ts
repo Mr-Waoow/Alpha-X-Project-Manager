@@ -19,8 +19,6 @@ import { CoreModule } from '../../core/core.module';
     ProductsRoutingModule,
     CoreModule
   ],
-  exports: [
-    CoreModule
-  ]
+  exports: [ ]
 })
 export class ProductsModule { }
