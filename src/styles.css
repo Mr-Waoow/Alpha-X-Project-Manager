@@ -1,7 +1,8 @@
-:root{
+:root {
   --primary: #cd1d2a;
-  --soft-primary: #ad1e2847 ;
+  --soft-primary: #ad1e2847;
   --light-primary: #c25960;
+  --dark-primary: #8c1a23;
   --success: #28a745;
   --info: #17a2b8;
   --warning: #ffc107;
@@ -9,6 +10,7 @@
   --light: #f6f5f6;
   --dark: #2b2829;
   --soft-dark: #2b28291a;
+  --light-dark: #6d6769;
   --white: #fff;
   --hov-primary: #b21d27;
   --hov-success: #218838;
@@ -45,8 +47,15 @@ section {
   min-height: 60vh;
 }
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
 
 .content {
   background-color: var(--light);
@@ -67,6 +76,7 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   text-transform: capitalize;
   margin-bottom: 1rem;
 }
+
 /* select Languages */
 .mat-mdc-form-field {
   width: 6rem;
@@ -77,19 +87,21 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 }
 
 .mat-mdc-text-field-wrapper {
-padding: 0 10px !important;
+  padding: 0 10px !important;
 }
 
 .mat-mdc-form-field div {
   font-size: 14px !important;
 }
+
 .mdc-floating-label {
   font-size: 11px !important;
 
 }
+
 .mdc-floating-label.mat-mdc-floating-label.mdc-floating-label--float-above,
-.mdc-floating-label.mat-mdc-floating-label.mdc-floating-label--float-above + .mat-mdc-select .mat-mdc-select-arrow {
-color: var(--primary) !important;
+.mdc-floating-label.mat-mdc-floating-label.mdc-floating-label--float-above+.mat-mdc-select .mat-mdc-select-arrow {
+  color: var(--primary) !important;
 }
 
 .mat-mdc-option {
@@ -101,36 +113,58 @@ color: var(--primary) !important;
   background-color: var(--soft-primary) !important;
 }
 
-.mat-mdc-option.mdc-list-item--selected.mat-mdc-option-active > *,
+.mat-mdc-option.mdc-list-item--selected.mat-mdc-option-active>*,
 .mat-mdc-option.mdc-list-item--selected.mat-mdc-option-active .mat-pseudo-checkbox-minimal.mat-pseudo-checkbox-checked::after {
   color: var(--light) !important;
 }
 
 .mat-pseudo-checkbox-minimal.mat-pseudo-checkbox-checked::after {
-  width:10px !important;
+  width: 10px !important;
 }
 
-.mat-mdc-option > * {
+.mat-mdc-option>* {
   margin: 0 !important;
 }
 
-.mat-mdc-option > span {
+.mat-mdc-option>span {
   display: flex;
   align-items: center;
   gap: 0.3rem;
   font-size: 13px !important;
 }
 
-.mat-mdc-option > span img {
+.mat-mdc-option>span img {
   width: 1rem;
 }
 
 .mdc-line-ripple::after {
-border-bottom-color: var(--primary) !important;
+  border-bottom-color: var(--primary) !important;
 }
 
-.mat-mdc-form-field-subscript-wrapper.mat-mdc-form-field-bottom-align{
+.mat-mdc-form-field-subscript-wrapper.mat-mdc-form-field-bottom-align {
   display: none;
+}
+
+.btn {
+  border-radius: 3px !important;
+}
+
+.btn-outline-primary {
+  background-color: var(--light) !important;
+  color: var(--primary) !important;
+  border: 1px solid var(--primary) !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--primary) !important;
+  border: 1px solid var(--primary) !important;
+  color: var(--light) !important;
+}
+
+.btn-outline-primary:active {
+  background-color: var(--light) !important;
+  border: 1px solid var(--primary) !important;
+  color: var(--primary) !important;
 }
 
 .btn-primary {

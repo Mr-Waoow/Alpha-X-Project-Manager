@@ -1,1 +1,197 @@
-<p>sign-up works!</p>
+<x-preload></x-preload>
+<div class="card">
+  <div class="card-header">
+    <h1 class="card-title">
+      <a [routerLink]="['/home']" routerLinkActive="router-link-active">
+        <img src="assets/images/sign_up/icon_light.png" title="Alpha-X" alt="Alpha-X" width="64"
+          class="d-inline-block align-text-top">
+      </a>
+      {{'signUp.title' | translate}}
+    </h1>
+    <p>
+      {{'signUp.description' | translate}}
+    </p>
+  </div>
+  <form action="">
+    <div class="card-body">
+      <div class="form-group row mb-3">
+        <label class="form-group-label">
+          {{'signUp.name' | translate}}
+        </label>
+        <div class="form-group col-md-6">
+          <input class="form-control" id="firstNameId" type="text" />
+          <label class="form-control-label" for="firstNameId">
+            * {{'signUp.firstName' | translate}}
+          </label>
+          <span class="invalid-feedback">
+            <span>
+              {{'signUp.firstNameWarning1' | translate}}
+            </span>
+            <span>
+              {{'signUp.firstNameWarning2' | translate}}
+            </span>
+          </span>
+        </div>
+        <div class="form-group col-md-6">
+          <input class="form-control" id="lastNameId" type="text" />
+          <label class="form-control-label" for="lastNameId">
+            * {{'signUp.lastName' | translate}}
+          </label>
+          <span class="invalid-feedback">
+            <span>
+              {{'signUp.lastNameWarning1' | translate}}
+            </span>
+            <span>
+              {{'signUp.lastNameWarning2' | translate}}
+            </span>
+          </span>
+        </div>
+      </div>
+      <div class="form-group row mb-3">
+        <label class="form-group-label">
+          {{'signUp.password' | translate}}
+        </label>
+        <div class="form-group col-md-6">
+          <input class="form-control" id="passwordId" type="password" />
+          <label class="form-control-label" for="passwordId">
+            * {{'signUp.password' | translate}}
+          </label>
+          <span class="invalid-feedback">
+            <span>
+              {{'signUp.passwordWarning1' | translate}}
+            </span>
+            <span>
+              {{'signUp.passwordWarning2' | translate}}
+            </span>
+          </span>
+        </div>
+        <div class="form-group col-md-6">
+          <input class="form-control" id="confirmePasswordId" type="password" />
+          <label class="form-control-label" for="confirmePasswordId">
+            * {{'signUp.confirmePassword' | translate}}
+          </label>
+          <span class="invalid-feedback">
+            <span>
+              {{'signUp.confirmePasswordWarning1' | translate}}
+            </span>
+            <span>
+              {{'signUp.confirmePasswordWarning2' | translate}}
+            </span>
+          </span>
+        </div>
+      </div>
+      <div class="form-group row mb-3">
+        <div class="form-group col-md-6">
+          <label class="form-group-label" for="emailId">
+            * {{'signUp.email' | translate}}
+          </label>
+          <input class="form-control" id="emailId" type="email" />
+          <span class="invalid-feedback">
+            <span>
+              {{'signUp.emailWarning1' | translate}}
+            </span>
+            <span>
+              {{'signUp.emailWarning2' | translate}}
+            </span>
+          </span>
+        </div>
+        <div class="form-group col-md-6">
+          <label class="form-group-label" for="phoneId">
+            * {{'signUp.phone' | translate}}
+          </label>
+          <input class="form-control" id="phoneId" type="tel" />
+          <span class="invalid-feedback">
+            <span>
+              {{'signUp.phoneWarning1' | translate}}
+            </span>
+            <span>
+              {{'signUp.phoneWarning2' | translate}}
+            </span>
+          </span>
+        </div>
+      </div>
+      <div class="form-group row mb-3">
+        <div class="col-md-12">
+          <div class="form-check">
+            <label class="form-check-label">
+              <input class="form-check-input" id="sendCatalogId" type="checkbox"> {{'signUp.sendCatalog' | translate}}
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group row mb-3">
+        <label class="form-group-label">
+          {{'signUp.address' | translate}}
+        </label>
+        <div class="form-group col-12 mb-4" id="adressId">
+          <input class="form-control" id="streetAddressId" type="text"/>
+          <label class="form-control-label" for="streetAddressId">
+            * {{'signUp.streetAddress' | translate}}
+          </label>
+          <span class="invalid-feedback">
+            <span>
+              {{'signUp.streetAddressWarning1' | translate}}
+            </span>
+          </span>
+        </div>
+        <div class="form-group col-12 mb-4">
+          <input class="form-control" id="streetAddress2Id" type="text" />
+          <label class="form-control-label" for="streetAddress2Id">
+            {{'signUp.streetAddressLine2' | translate}}
+          </label>
+        </div>
+        <div class="form-group col-4">
+          <input class="form-control" id="cityId" type="text" />
+          <label class="form-control-label" for="cityId">
+            * {{'signUp.city' | translate}}
+          </label>
+          <span class="invalid-feedback">
+            <span>
+              {{'signUp.cityWarning1' | translate}}
+            </span>
+          </span>
+        </div>
+        <div class="form-group col-4">
+          <input class="form-control" id="stateId" type="text"/>
+          <label class="form-control-label" for="streetAddress2Id">
+            * {{'signUp.stateProvince' | translate}}
+          </label>
+          <span class="invalid-feedback">
+            <span>
+              {{'signUp.stateProvinceWarning1' | translate}}
+            </span>
+          </span>
+        </div>
+        <div class="form-group col-4">
+          <input class="form-control" id="zipCodeId" type="text"/>
+          <label class="form-control-label" for="zipCodeId">
+            * {{'signUp.zipPostalCode' | translate}}
+          </label>
+          <span class="invalid-feedback">
+            <span>
+              {{'signUp.zipPostalCodeWarning1' | translate}}
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="form-group row justify-content-center">
+        <div class="col-md-6 text-center">
+          <button class="btn btn-primary py-2 px-5" type="submit">
+            {{'signUp.button' | translate}}
+          </button>
+        </div>
+        <div class="w-100"></div>
+        <div class="col-md-6">
+          <p>
+            {{'signUp.haveAccount' | translate}}
+            <a [routerLink]="['/login']" routerLinkActive="router-link-active" class="link">
+              {{'signUp.login' | translate}}
+            </a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

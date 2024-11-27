@@ -1,1 +1,72 @@
-<p>sign-in works!</p>
+<x-preload></x-preload>
+<div class="card">
+  <div class="card-header">
+    <h1 class="card-title">
+     {{'login.title' | translate}}
+      <a [routerLink]="['/home']" routerLinkActive="router-link-active">
+        <img src="assets/images/sign_up/icon_light.png" title="Alpha-X" alt="Alpha-X" width="64"
+          class="d-inline-block align-text-top">
+      </a>
+    </h1>
+  </div>
+  <form action="">
+    <div class="card-body">
+      <div class="form-group">
+        <div class="form-group mb-4">
+          <label class="form-group-label" for="emailId">
+            {{'login.email' | translate}}
+          </label>
+          <input class="form-control" id="emailId" type="email" placeholder="{{'login.email' | translate}}" />
+        </div>
+        <div class="form-group">
+          <label class="form-group-label" for="passwordId">
+            {{'login.password' | translate}}
+          </label>
+          <input class="form-control" id="passwordId" type="password" placeholder="{{'login.password' | translate}}" />
+        </div>
+        <div class="form-group mb-4">
+          <div class="form-check">
+            <label class="form-check-label" for="showPasswordId">
+              <input class="form-check-input" id="showPasswordId" type="checkbox">
+              {{'login.showPassword' | translate}}
+            </label>
+          </div>
+        </div>
+        <span class="invalid-feedback">
+          <span>
+            {{'login.loginWarning1' | translate}}
+          </span>
+          <span>
+            {{'login.loginWarning2' | translate}}
+          </span>
+        </span>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="form-group row justify-content-center">
+        <div class="col-6 align-self-center">
+          <button class="btn btn-primary p-2 w-100" type="submit">
+            {{'login.button' | translate}}
+          </button>
+        </div>
+        <div class="w-100"></div>
+        <div class="col-md-6 col-lg-7 col-10">
+          <p>
+            <a href="#" class="link">
+              {{'login.forgotEmailPassword' | translate}}
+            </a>
+          </p>
+        </div>
+        <div class="w-100"></div>
+        <div class="col-md-6 col-lg-7 col-10">
+          <p>
+            {{'login.noAccount' | translate}}
+            <a [routerLink]="['/sign-up']" routerLinkActive="router-link-active" class="link">
+              {{'login.signUp' | translate}}
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

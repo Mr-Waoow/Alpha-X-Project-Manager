@@ -1,0 +1,112 @@
+:root {
+  --bs-card-inner-border-radius: 3px;
+}
+
+p {
+  margin: 0;
+  text-align: center;
+}
+
+.link {
+  color: var(--primary);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.link:hover {
+  color: var(--hov-primary);
+}
+
+.card {
+  width: 50vw;
+  margin: 3rem auto;
+  border-radius: var(--bs-card-inner-border-radius);
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-header,
+.card-body,
+.card-footer {
+  background-color: var(--dark);
+  color: var(--light);
+  padding: 1rem 1.5rem;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: bold;
+  font-size: 40px;
+}
+
+.card-title a {
+  color: var(--light);
+}
+
+.card-body {
+  background-color: var(--light);
+  color: var(--dark);
+}
+
+.form-control {
+  border-radius: 3px;
+  padding: 10px;
+}
+
+.form-control:focus,
+.form-check-input:focus {
+  border-color: var(--light-primary);
+  outline: 0;
+  box-shadow: 0 0 0 .25rem var(--soft-primary);
+}
+
+.form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.form-group-label,
+.form-control-label {
+  display: block;
+  font-weight: 500;
+  margin-inline-start: 3px;
+}
+
+.form-group-label {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.form-control-label {
+  font-size: 14px;
+  margin-top: 2px;
+  margin-inline-start: 3px;
+  color: var(--light-dark);
+}
+
+@media screen and (max-width: 992px) {
+  .card {
+    width: 70vw;
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    width: 80vw;
+  }
+}
+
+@media (max-width: 576px) {
+  .card {
+    width: 90vw;
+  }
+}

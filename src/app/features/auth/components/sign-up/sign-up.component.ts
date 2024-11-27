@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'x-sign-up',
   templateUrl: './sign-up.component.html',
-  styleUrl: './sign-up.component.css'
+  styleUrl: '../../auth.style.css'
 })
 export class SignUpComponent {
 

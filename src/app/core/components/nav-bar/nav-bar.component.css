@@ -18,9 +18,34 @@ nav {
   justify-content: space-between;
 }
 
-@media screen and (max-width: 992px) {
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.buttons.--collapse {
+  display: none;
+  justify-content: end;
+  width: 100%;
+}
+
+@media screen and (max-width: 992px) {}
+
+@media (max-width: 767px) {
   #navbarNav.show {
     display: flex;
+    flex-direction: column;
     align-items: start;
   }
+
+  .buttons {
+    display: none;
+  }
+
+  .buttons.--collapse {
+    display: flex;
+  }
 }
+
+@media (max-width: 576px) {}

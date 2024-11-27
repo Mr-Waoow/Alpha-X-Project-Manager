@@ -5,7 +5,7 @@ import { SignInComponent } from './components/sign-in/sign-in.component';
 
 const routes: Routes = [
   { path: 'sign-up', component: SignUpComponent },
-  { path: 'sign-in', component: SignInComponent },
+  { path: 'login', component: SignInComponent },
 ];
 
 @NgModule({
