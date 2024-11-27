@@ -4,6 +4,7 @@ import { productDetailGuard } from '../../core/guards/product-detail.guard';
 import { ProductDetailComponent } from './components/product-detail/product-detail.component';
 import { ProductsListComponent } from './components/products-list/products-list.component';
 import { ProductsComponent } from './products.component';
+import { CustomerComponent } from './components/customer/customer.component';
 
 const routes: Routes = [
   {
@@ -11,15 +12,19 @@ const routes: Routes = [
     component: ProductsComponent,
     children: [
       { path: '', component: ProductsListComponent },
-      { path: ':id',
+      { path: 'sign-up-customer', component: CustomerComponent },
+      {
+        path: ':id',
         canActivate: [productDetailGuard],
-         component: ProductDetailComponent },
+        component: ProductDetailComponent,
+      },
+      { path: '**', component: ProductsListComponent },
     ],
   },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class ProductsRoutingModule { }
+export class ProductsRoutingModule {}

@@ -1,10 +1,14 @@
 <section>
   <div class="container">
     <div class="content">
-      <div class="d-flex">
-        <a (click)="this.onBack()" class="btn btn-primary d-flex align-items-center py-1 px-2 fw-bold">
+      <div class="buttons flex-column flex-sm-row">
+        <a (click)="this.onBack()" class="btn btn-primary">
           <i *ngIf="this.language !== 'ar'" class="fs-4 bi bi-arrow-left-short"></i> <i *ngIf="this.language === 'ar'"
-            class="fs-4 bi bi-arrow-right-short"></i> {{'products.back' | translate}} </a>
+            class="fs-4 bi bi-arrow-right-short"></i> {{'products.back' | translate}}
+        </a>
+        <a [routerLink]="['/products/sign-up-customer']" routerLinkActive="router-link-active" class="btn btn-primary">
+          {{'products.signUpNewCustomer' | translate}}
+        </a>
       </div>
       <router-outlet></router-outlet>
     </div>

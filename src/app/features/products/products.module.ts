@@ -6,13 +6,15 @@ import { ProductsListComponent } from './components/products-list/products-list.
 import { ProductDetailComponent } from './components/product-detail/product-detail.component';
 import { SharedModule } from '../../shared/shared.module';
 import { CoreModule } from '../../core/core.module';
+import { CustomerComponent } from './components/customer/customer.component';
 
 
 @NgModule({
   declarations: [
     ProductsComponent,
     ProductsListComponent,
-    ProductDetailComponent
+    ProductDetailComponent,
+    CustomerComponent
   ],
   imports: [
     SharedModule,

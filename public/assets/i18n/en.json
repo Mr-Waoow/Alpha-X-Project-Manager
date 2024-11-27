@@ -7,7 +7,7 @@
     "english": "English",
     "logout": "Logout",
     "login": "Login",
-    "signUp": "Sign Up",
+    "register": "Register",
     "profile": "Profile"
   },
   "home": {
@@ -32,6 +32,7 @@
     "hideImages": "Hide Images",
     "showImages": "Show Images",
     "add": "Add Product",
+    "signUpNewCustomer": "Sign Up New Customer",
     "table": {
       "productName": "Product Name",
       "quantity": "Quantity",
@@ -47,8 +48,8 @@
     "back": "Back"
   },
   "signUp": {
-    "title": "Sign Up",
-    "description": "Please fill out the form below to sign up for our service",
+    "title": "Sign Up New Customer",
+    "description": "Please fill out the form below to sign up new customer",
     "name": "Name",
     "firstName": "First Name",
     "firstNameWarning1": "Please enter your first name.",
@@ -56,12 +57,6 @@
     "lastName": "Last Name",
     "lastNameWarning1": "Please enter your last name.",
     "lastNameWarning2": "The last name must be less than 50 characters.",
-    "password": "Password",
-    "passwordWarning1": "Please enter your Password.",
-    "passwordWarning2": "The password must be longer than 6 characters.",
-    "confirmePassword": "Confirm Password",
-    "confirmePasswordWarning1": "Please enter your confirm password.",
-    "confirmePasswordWarning2": "The confirm password must be the same as password.",
     "email": "Email",
     "emailWarning1": "Please enter your email.",
     "emailWarning2": "Please enter a valid email.",
@@ -75,16 +70,39 @@
     "streetAddressLine2": "Street Address Line 2",
     "city": "City",
     "cityWarning1": "Please enter your city.",
-    "stateProvince" : "State/Province",
+    "stateProvince": "State/Province",
     "stateProvinceWarning1": "Please enter your state/province.",
     "zipPostalCode": "Zip/Postal Code",
     "zipPostalWarning1": "Please enter your zip/postal code.",
-    "button": "Sign Up",
+    "button": "Sign Up"
+  },
+  "register": {
+    "title": "Register",
+    "description": "Please fill out the form below to register for our service",
+    "name": "Name",
+    "firstName": "First Name",
+    "firstNameWarning1": "Please enter your first name.",
+    "firstNameWarning2": "The first name must be longer than 3 characters.",
+    "lastName": "Last Name",
+    "lastNameWarning1": "Please enter your last name.",
+    "lastNameWarning2": "The last name must be less than 50 characters.",
+    "email": "Email",
+    "emailWarning1": "Please enter your email.",
+    "emailWarning2": "Please enter a valid email.",
+    "password": "Password",
+    "showPassword": "Show Password",
+    "passwordWarning1": "Please enter your Password.",
+    "passwordWarning2": "The password must be longer than 6 characters.",
+    "confirmePassword": "Confirm Password",
+    "confirmePasswordWarning1": "Please enter your confirm password.",
+    "confirmePasswordWarning2": "The confirm password must be the same as password.",
+    "button": "Register",
     "haveAccount": "Already have an account?",
     "login": "Login"
   },
   "login": {
     "title": "Login",
+    "description": "Login to your account to manage your products",
     "email": "Email",
     "password": "Password",
     "showPassword": "Show Password",
@@ -93,7 +111,7 @@
     "button": "Login",
     "forgotEmailPassword": "Forgot email or password?",
     "noAccount": "Don't have an account?",
-    "signUp": "Sign Up"
+    "register": "Register"
   },
   "footer": {
     "title": "Alpha-X Tech",

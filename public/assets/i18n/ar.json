@@ -7,7 +7,7 @@
     "english": "الإنجليزية",
     "logout": "تسجيل الخروج",
     "login": "تسجيل الدخول",
-    "signUp": "التسجيل",
+    "register": "التسجيل",
     "profile": "الملف الشخصي"
   },
   "home": {
@@ -32,6 +32,7 @@
     "hideImages": "إخفاء الصور",
     "showImages": "إظهار الصور",
     "add": "إضافة منتج",
+    "signUpNewCustomer": "تسجيل عميل جديد",
     "table": {
       "productName": "اسم المنتج",
       "quantity": "الكمية",
@@ -47,8 +48,8 @@
     "back": "رجوع"
   },
   "signUp": {
-    "title": "التسجيل",
-    "description": "يرجى ملء النموذج أدناه للتسجيل في خدمتنا",
+    "title": "تسجيل عميل جديد",
+    "description": "يرجى ملء النموذج أدناه لتسجيل عميل جديد",
     "name": "الاسم",
     "firstName": "الاسم الأول",
     "firstNameWarning1": "يرجى إدخال اسمك الأول.",
@@ -56,12 +57,6 @@
     "lastName": "الاسم الأخير",
     "lastNameWarning1": "يرجى إدخال اسمك الأخير.",
     "lastNameWarning2": "يجب أن يكون الاسم الأخير أقل من 50 حرفًا.",
-    "password": "كلمة المرور",
-    "passwordWarning1": "يرجى إدخال كلمة المرور.",
-    "passwordWarning2": "يجب أن تكون كلمة المرور أطول من 6 أحرف.",
-    "confirmePassword": "تأكيد كلمة المرور",
-    "confirmePasswordWarning1": "يرجى إدخال تأكيد كلمة المرور.",
-    "confirmePasswordWarning2": "يجب أن تكون تأكيد كلمة المرور مطابقة لكلمة المرور.",
     "email": "البريد الإلكتروني",
     "emailWarning1": "يرجى إدخال بريدك الإلكتروني.",
     "emailWarning2": "يرجى إدخال بريد إلكتروني صالح.",
@@ -79,12 +74,35 @@
     "stateProvinceWarning1": "يرجى إدخال ولايتك/مقاطعتك.",
     "zipPostalCode": "الرمز البريدي",
     "zipPostalWarning1": "يرجى إدخال الرمز البريدي الخاص بك.",
-    "button": "التسجيل",
+    "button": "التسجيل"
+  },
+  "register":{
+    "title": "تسجيل",
+    "description": "يرجى ملء النموذج أدناه للتسجيل في خدمتنا",
+    "name": "الاسم",
+    "firstName": "الاسم الأول",
+    "firstNameWarning1": "يرجى إدخال اسمك الأول.",
+    "firstNameWarning2": "يجب أن يكون الاسم الأول أطول من 3 أحرف.",
+    "lastName": "الاسم الأخير",
+    "lastNameWarning1": "يرجى إدخال اسمك الأخير.",
+    "lastNameWarning2": "يجب أن يكون الاسم الأخير أقل من 50 حرفًا.",
+    "email": "البريد الإلكتروني",
+    "emailWarning1": "يرجى إدخال بريدك الإلكتروني.",
+    "emailWarning2": "يرجى إدخال بريد إلكتروني صالح.",
+    "password": "كلمة المرور",
+    "showPassword": "إظهار كلمة المرور",
+    "passwordWarning1": "يرجى إدخال كلمة المرور.",
+    "passwordWarning2": "يجب أن تكون كلمة المرور أطول من 6 أحرف.",
+    "confirmePassword": "تأكيد كلمة المرور",
+    "confirmePasswordWarning1": "يرجى إدخال تأكيد كلمة المرور.",
+    "confirmePasswordWarning2": "يجب أن تكون تأكيد كلمة المرور مطابقة لكلمة المرور.",
+    "button": "تسجيل",
     "haveAccount": "هل لديك حساب؟",
     "login": "تسجيل الدخول"
   },
   "login": {
     "title": "تسجيل الدخول",
+    "description": "يرجى تسجيل الدخول للوصول إلى حسابك",
     "email": "البريد الإلكتروني",
     "password": "كلمة المرور",
     "showPassword": "إظهار كلمة المرور",
@@ -93,7 +111,7 @@
     "button": "تسجيل الدخول",
     "forgotEmailPassword": "نسيت البريد الإلكتروني أو كلمة المرور؟",
     "noAccount": "ليس لديك حساب؟",
-    "signUp": "التسجيل"
+    "register": "التسجيل"
   },
   "footer": {
     "title": "ألفا-إكس تكنولوجيا",
