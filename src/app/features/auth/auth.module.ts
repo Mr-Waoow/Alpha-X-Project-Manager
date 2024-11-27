@@ -1,15 +1,15 @@
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms'; // For handling forms
 import { AuthRoutingModule } from './auth-routing.module'; // Import the routing module
-import { SignUpComponent } from './components/sign-up/sign-up.component'; // Import Sign-Up Component
-import { SignInComponent } from './components/sign-in/sign-in.component'; // Import Sign-In Component
 import { SharedModule } from '../../shared/shared.module';
 import { CoreModule } from '../../core/core.module';
+import { LoginComponent } from './components/login/login.component';
+import { RegisterComponent } from './components/register/registercomponent';
 
 @NgModule({
   declarations: [
-    SignUpComponent,
-    SignInComponent,
+    RegisterComponent,
+    LoginComponent,
   ],
   imports: [
     SharedModule,          // Provides Angular directives (e.g., *ngIf, *ngFor)
