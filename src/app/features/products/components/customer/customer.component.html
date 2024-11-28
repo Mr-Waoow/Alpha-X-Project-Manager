@@ -82,9 +82,32 @@
       </div>
     </div>
     <div class="form-group row mb-3">
-      <label class="form-group-label">
+      <label class="form-group-label mb-3">
         {{'signUp.address' | translate}}
       </label>
+      <div class="form-group mb-3" id="addressTypeId">
+        <div class="form-check form-check-inline">
+          <label class="form-check-label">
+            <input class="form-check-input" id="addressType1Id" type="radio" value="home" name="addressType">
+            {{'signUp.home' | translate}}
+          </label>
+        </div>
+        <div class="form-check form-check-inline">
+          <label class="form-check-label">
+            <input class="form-check-input" id="addressType1Id" type="radio" value="work" name="addressType">
+            {{'signUp.work' | translate}}
+          </label>
+        </div>
+        <div class="form-check form-check-inline">
+          <label class="form-check-label">
+            <input class="form-check-input" id="addressType1Id" type="radio" value="other" name="addressType">
+            {{'signUp.other' | translate}}
+          </label>
+        </div>
+        <label class="form-control-label" for="addressTypeId">
+          * {{'signUp.addressType' | translate}}
+        </label>
+      </div>
       <div class="form-group col-12 mb-3" id="adressId">
         <input class="form-control" id="streetAddressId" type="text" />
         <label class="form-control-label" for="streetAddressId">
