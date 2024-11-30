@@ -30,6 +30,37 @@ nav {
   width: 100%;
 }
 
+.dropdown ul li a>input {
+  display: none;
+}
+
+.dropdown ul,
+.dropdown button {
+  border-radius: 3px;
+  min-width: 90px;
+}
+
+.dropdown button.btn:hover,
+.dropdown button.btn:active {
+  border: 1px solid var(--primary);
+}
+
+.dropdown .lang {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.dropdown .lang .flag-icon {
+  width: 16px;
+}
+
+.dropdown .lang .langText {
+  text-transform: uppercase;
+}
+
+
 @media screen and (max-width: 992px) {}
 
 @media (max-width: 767px) {

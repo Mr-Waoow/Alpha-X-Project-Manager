@@ -49,18 +49,27 @@
         <a [routerLink]="['/register']" routerLinkActive="router-link-active" class="btn btn-outline-primary">
           {{'navbar.register' | translate}}
         </a>
-        <mat-form-field>
-          <mat-label>
-            {{'navbar.language' | translate}}
-          </mat-label>
-          <mat-select [(ngModel)]="selectedLang">
-            <mat-option *ngFor="let language of this.translateGetLangs" [value]="language">
-              <img src="assets/images/flags/{{language === 'ar' ? 'eg' : 'us'}}.svg"
-                alt="{{ language === 'ar' ? ('navbar.arabic' | translate) : ('navbar.english' | translate) }}">
-              {{ language === 'ar' ? ('navbar.arabic' | translate) : ('navbar.english' | translate) }}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
+        <div ngbDropdown class="dropdown">
+          <button ngbDropdownToggle class="btn lang" type="button" id="dropdownMenuButton1" aria-expanded="false">
+            <img class="flag-icon" src="assets/images/flags/{{this.currentLang === 'ar' ? 'eg' : 'us'}}.svg"
+              alt="{{ this.currentLang === 'ar' ? ('navbar.arabic' | translate) : ('navbar.english' | translate) }}">
+            <span class="langText">
+              {{ this.currentLang }}
+            </span>
+          </button>
+          <ul ngbDropdownMenu aria-labelledby="dropdownMenuButton1">
+            <li *ngFor="let language of this.translateGetLangs">
+              <a class="lang" (click)="chossenLang($event)" ngbDropdownItem>
+                <input [value]="language" type="radio">
+                <img class="flag-icon" src="assets/images/flags/{{language === 'ar' ? 'eg' : 'us'}}.svg"
+                  alt="{{ language === 'ar' ? ('navbar.arabic' | translate) : ('navbar.english' | translate) }}">
+                <span class="langText">
+                  {{ language }}
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>

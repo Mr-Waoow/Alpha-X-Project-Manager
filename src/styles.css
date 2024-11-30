@@ -82,13 +82,9 @@ body {
   margin-bottom: 1rem;
 }
 
-/* select Languages */
-.mat-mdc-form-field {
-  width: 6rem;
-}
-
-.mdc-text-field--filled:not(.mdc-text-field--disabled) {
-  background-color: transparent !important;
+/* select */
+.mat-mdc-form-field.form-control {
+  padding: 0 !important;
 }
 
 .mat-mdc-text-field-wrapper {
@@ -99,9 +95,46 @@ body {
   font-size: 14px !important;
 }
 
-.mdc-floating-label {
-  font-size: 11px !important;
+.mat-mdc-form-field-infix {
+  min-height: auto  !important;
+  padding-bottom: 0 !important;
+}
 
+.mdc-floating-label {
+  font-size: 14px !important;
+}
+
+.mat-mdc-select-panel {
+  background-color: var(--white) !important;
+}
+
+.mat-mdc-option {
+  justify-content: space-between !important;
+  padding: 0 10px !important;
+}
+
+.mat-pseudo-checkbox-minimal.mat-pseudo-checkbox-checked::after {
+  width: 10px !important;
+}
+
+.mat-mdc-option>* {
+  margin: 0 !important;
+  background-color: transparent !important;
+}
+
+.mat-mdc-option>span {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 16px !important;
+}
+
+.mat-mdc-option>span img {
+  width: 1rem;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: transparent !important;
 }
 
 .mdc-floating-label.mat-mdc-floating-label.mdc-floating-label--float-above,
@@ -109,10 +142,6 @@ body {
   color: var(--primary) !important;
 }
 
-.mat-mdc-option {
-  justify-content: space-between !important;
-  padding: 0 10px !important;
-}
 
 .mat-mdc-option.mdc-list-item--selected.mat-mdc-option-active {
   background-color: var(--soft-primary) !important;
@@ -123,24 +152,6 @@ body {
   color: var(--light) !important;
 }
 
-.mat-pseudo-checkbox-minimal.mat-pseudo-checkbox-checked::after {
-  width: 10px !important;
-}
-
-.mat-mdc-option>* {
-  margin: 0 !important;
-}
-
-.mat-mdc-option>span {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 13px !important;
-}
-
-.mat-mdc-option>span img {
-  width: 1rem;
-}
 
 .mdc-line-ripple::after {
   border-bottom-color: var(--primary) !important;
@@ -149,6 +160,8 @@ body {
 .mat-mdc-form-field-subscript-wrapper.mat-mdc-form-field-bottom-align {
   display: none;
 }
+
+/* button */
 
 .btn {
   border-radius: 3px !important;

@@ -8,7 +8,14 @@ import { SharedStatesService } from '../../services/shared-states.service';
 })
 export class NavBarComponent {
   translateGetLangs!: any[];
-  _selectedLang!: string;
+  private _currentLang!: string;
+  get currentLang(): string {
+    return this._currentLang;
+  }
+  set currentLang(value: string) {
+    this._currentLang = value;
+  }
+  private _selectedLang!: string;
   get selectedLang(): string {
     return this._selectedLang;
   }
@@ -18,7 +25,7 @@ export class NavBarComponent {
   }
 
   //Constructor.
-  constructor(private sharedStatesService:SharedStatesService) {}
+  constructor(private sharedStatesService: SharedStatesService) {}
   //Lifecycle hook.
 
   ngOnInit(): void {
@@ -28,5 +35,27 @@ export class NavBarComponent {
       },
       error: (error) => console.error('Error in getting languages', error),
     });
+    this.sharedStatesService.getCookies().subscribe({
+      next: (lang) => {
+        if (
+          lang['language'] === null ||
+          lang['language'] === undefined ||
+          lang['language'] === ''
+        ) {
+          this.currentLang = 'en';
+        } else {
+          this.currentLang = lang['language'];
+        }
+      },
+      error: (error) => console.error('Error in getting language', error),
+    });
+  }
+
+  chossenLang(evt: any) {
+    const parentElement = evt.target.parentElement as HTMLElement;
+    const element = parentElement.getElementsByTagName(
+      'input'
+    )[0] as HTMLInputElement;
+    this.selectedLang = element.value;
   }
 }
