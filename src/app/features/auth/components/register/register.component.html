@@ -12,30 +12,34 @@
       {{'register.description' | translate}}
     </p>
   </div>
-  <form action="">
+  <form novalidate #registerForm="ngForm" (ngSubmit)="register(registerForm)">
     <div class="card-body">
       <div class="form-group row mb-3">
         <label class="form-group-label">
           {{'register.name' | translate}}
         </label>
         <div class="form-group col-md-6">
-          <input class="form-control" id="firstNameId" type="text" placeholder="* {{'register.firstName' | translate}}" />
+          <input class="form-control" id="firstNameId" type="text" placeholder="* {{'register.firstName' | translate}}"
+            name="firstName" [(ngModel)]="user.firstName" #firstNameVar="ngModel" required minlength="3"
+            [ngClass]="{'is-invalid': (firstNameVar.touched || firstNameVar.dirty) && !firstNameVar.valid}" />
           <span class="invalid-feedback">
-            <span>
+            <span *ngIf="firstNameVar.errors?.['required']">
               {{'register.firstNameWarning1' | translate}}
             </span>
-            <span>
+            <span *ngIf="firstNameVar.errors?.['minlength']">
               {{'register.firstNameWarning2' | translate}}
             </span>
           </span>
         </div>
         <div class="form-group col-md-6">
-          <input class="form-control" id="lastNameId" type="text" placeholder="* {{'register.lastName' | translate}}" />
+          <input class="form-control" id="lastNameId" type="text" placeholder="* {{'register.lastName' | translate}}"
+            name="lastName" [(ngModel)]="user.lastName" #lastNameVar="ngModel" required maxlength="50"
+            [ngClass]="{'is-invalid': (lastNameVar.touched || lastNameVar.dirty) && !lastNameVar.valid}" />
           <span class="invalid-feedback">
-            <span>
+            <span *ngIf="lastNameVar.errors?.['required']">
               {{'register.lastNameWarning1' | translate}}
             </span>
-            <span>
+            <span *ngIf="lastNameVar.errors?.['maxlength']">
               {{'register.lastNameWarning2' | translate}}
             </span>
           </span>
@@ -45,12 +49,14 @@
         <label class="form-group-label" for="emailId">
           {{'register.email' | translate}}
         </label>
-        <input class="form-control" id="emailId" type="email" placeholder="* {{'register.email' | translate}}" />
+        <input class="form-control" id="emailId" type="email" placeholder="* {{'register.email' | translate}}"
+          name="email" [(ngModel)]="user.email" #emailVar="ngModel" required email
+          [ngClass]="{'is-invalid': (emailVar.touched || emailVar.dirty) && !emailVar.valid}" />
         <span class="invalid-feedback">
-          <span>
+          <span *ngIf="emailVar.errors?.['required']">
             {{'register.emailWarning1' | translate}}
           </span>
-          <span>
+          <span *ngIf="emailVar.errors?.['email']">
             {{'register.emailWarning2' | translate}}
           </span>
         </span>
@@ -59,25 +65,28 @@
         <label class="form-group-label">
           {{'register.password' | translate}}
         </label>
-        <div class="form-group col-md-6">
-          <input class="form-control" id="passwordId" type="password" placeholder="* {{'register.password' | translate}}" />
+        <div class="form-group {{user.showPassword ? 'col-md-12' : 'col-md-6'}}">
+          <input class="form-control" id="passwordId" type="{{user.showPassword ? 'text' : 'password'}}"
+            placeholder="* {{'register.password' | translate}}" name="password" [(ngModel)]="user.password"
+            #passwordVar="ngModel" required minlength="6"
+            [ngClass]="{'is-invalid': (passwordVar.touched || passwordVar.dirty) && !passwordVar.valid}" />
           <span class="invalid-feedback">
-            <span>
+            <span *ngIf="passwordVar.errors?.['required']">
               {{'register.passwordWarning1' | translate}}
             </span>
-            <span>
+            <span *ngIf="passwordVar.errors?.['minlength']">
               {{'register.passwordWarning2' | translate}}
             </span>
           </span>
         </div>
-        <div class="form-group col-md-6">
-          <input class="form-control" id="confirmePasswordId" type="password" placeholder="* {{'register.confirmePassword' | translate}}" />
+        <div *ngIf="!user.showPassword" class="form-group col-md-6">
+          <input class="form-control" id="confirmPasswordId" type="password"
+            placeholder="* {{'register.confirmPassword' | translate}}" name="confirmPassword"
+            [(ngModel)]="user.confirmPassword" #confirmPasswordVar="ngModel" required minlength="6"
+            [ngClass]="{'is-invalid': (confirmPasswordVar.touched || confirmPasswordVar.dirty) && confirmPasswordVar.value !== passwordVar.value}" />
           <span class="invalid-feedback">
-            <span>
-              {{'register.confirmePasswordWarning1' | translate}}
-            </span>
-            <span>
-              {{'register.confirmePasswordWarning2' | translate}}
+            <span *ngIf="confirmPasswordVar.value !== passwordVar.value">
+              {{'register.confirmPasswordWarning2' | translate}}
             </span>
           </span>
         </div>
@@ -85,7 +94,8 @@
       <div class="form-group mb-3">
         <div class="form-check">
           <label class="form-check-label" for="showPasswordId">
-            <input class="form-check-input" id="showPasswordId" type="checkbox">
+            <input class="form-check-input" id="showPasswordId" type="checkbox" name="showPassword"
+              [(ngModel)]="user.showPassword" #showPasswordVar="ngModel">
             {{'login.showPassword' | translate}}
           </label>
         </div>
@@ -94,9 +104,13 @@
     <div class="card-footer">
       <div class="form-group row justify-content-center">
         <div class="col-md-6 text-center">
-          <button class="btn btn-primary py-2 px-5" type="submit">
+          <button class="btn btn-primary py-2 px-5" type="submit"
+            [title]="registerForm.valid?'Register to our services':'Disabled until the form is valid'"
+            [disabled]="!registerForm.valid">
             {{'register.button' | translate}}
           </button>
+
+
         </div>
         <div class="w-100"></div>
         <div class="col-md-6">

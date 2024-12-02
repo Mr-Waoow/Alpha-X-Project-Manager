@@ -100,9 +100,9 @@
     "showPassword": "إظهار كلمة المرور",
     "passwordWarning1": "يرجى إدخال كلمة المرور.",
     "passwordWarning2": "يجب أن تكون كلمة المرور أطول من 6 أحرف.",
-    "confirmePassword": "تأكيد كلمة المرور",
-    "confirmePasswordWarning1": "يرجى إدخال تأكيد كلمة المرور.",
-    "confirmePasswordWarning2": "يجب أن تكون تأكيد كلمة المرور مطابقة لكلمة المرور.",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "confirmPasswordWarning1": "يرجى إدخال تأكيد كلمة المرور.",
+    "confirmPasswordWarning2": "يجب أن تكون تأكيد كلمة المرور مطابقة لكلمة المرور.",
     "button": "تسجيل",
     "haveAccount": "هل لديك حساب؟",
     "login": "تسجيل الدخول"

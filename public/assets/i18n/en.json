@@ -100,9 +100,9 @@
     "showPassword": "Show Password",
     "passwordWarning1": "Please enter your Password.",
     "passwordWarning2": "The password must be longer than 6 characters.",
-    "confirmePassword": "Confirm Password",
-    "confirmePasswordWarning1": "Please enter your confirm password.",
-    "confirmePasswordWarning2": "The confirm password must be the same as password.",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordWarning1": "Please enter your confirm password.",
+    "confirmPasswordWarning2": "The confirm password must be the same as password.",
     "button": "Register",
     "haveAccount": "Already have an account?",
     "login": "Login"
