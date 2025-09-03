@@ -4,7 +4,7 @@ import { CookieService } from 'ngx-cookie-service';
 import { Subscription } from 'rxjs';
 import { IProduct } from '../../../../shared/models/iproduct';
 import { ProductService } from '../../services/product.service';
-import { SharedStatesService } from '../../../../core/services/shared-states.service';
+import { SharedStatsService } from '../../../../core/services/shared-stats.service';
 
 @Component({
   templateUrl: './products-list.component.html',
@@ -34,12 +34,12 @@ export class ProductsListComponent implements OnInit, OnDestroy {
 
   constructor(
     private productService: ProductService,
-    private sharedStatesService: SharedStatesService,
+    private sharedStatsService: SharedStatsService,
     private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    this.sharedStatesService.setPreviousPage('/home');
+    this.sharedStatsService.setPreviousPage('/home');
     this.subscription = this.productService.getProducts().subscribe({
       next: (products) => {
         this.products = products;

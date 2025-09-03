@@ -31,7 +31,7 @@
   width: 100px;
   height: 100px;
   border-radius: 100%;
-  background-color: var(--primary);
+  background-color: var(--secondary);
   -webkit-animation: preload-fx 1.6s linear infinite;
   animation: preload-fx 1.6s linear infinite;
 }

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { CookieService } from 'ngx-cookie-service';
-import { SharedStatesService } from './core/services/shared-states.service';
+import { SharedStatsService } from './core/services/shared-stats.service';
 
 @Component({
   selector: 'x-root',
@@ -16,7 +16,7 @@ export class AppComponent implements OnInit {
   constructor(
     private translateService: TranslateService,
     private cookieService: CookieService,
-    private sharedStatesService: SharedStatesService
+    private sharedStatsService: SharedStatsService
   ) {
     translateService.addLangs(['en', 'ar']);
   }
@@ -24,9 +24,9 @@ export class AppComponent implements OnInit {
   //Lifecycle hook.
   ngOnInit(): void {
     try {
-      this.sharedStatesService.setLanguages(this.translateService.getLangs());
+      this.sharedStatsService.setLanguages(this.translateService.getLangs());
       this.translateService.setDefaultLang('en');
-      this.sharedStatesService.getChoosenLang().subscribe({
+      this.sharedStatsService.getChoosenLang().subscribe({
         next: (lang) => {
           if (lang === null || lang === undefined || lang === '') {
             if (this.cookieService.check('cashedLanguage'))
@@ -44,7 +44,7 @@ export class AppComponent implements OnInit {
 
   //Switch language.
   switchLang(lang: string) {
-    this.sharedStatesService.setCookies(lang, 'language');
+    this.sharedStatsService.setCookies(lang, 'language');
     this.translateService.use(lang);
     this.setDirection(lang);
     this.loadCssFile(lang);

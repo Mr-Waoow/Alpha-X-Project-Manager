@@ -6,7 +6,7 @@
           <i *ngIf="this.language !== 'ar'" class="fs-4 bi bi-arrow-left-short"></i> <i *ngIf="this.language === 'ar'"
             class="fs-4 bi bi-arrow-right-short"></i> {{'products.back' | translate}}
         </a>
-        <a [routerLink]="['/products/sign-up-customer']" routerLinkActive="router-link-active" class="btn btn-primary">
+        <a [routerLink]="['/products/sign-up-customer']" routerLinkActive="router-link-active" class="btn btn-secondary">
           {{'products.signUpNewCustomer' | translate}}
         </a>
       </div>

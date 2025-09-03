@@ -5,7 +5,7 @@ import { ErrorService } from './error.service';
 @Injectable({
   providedIn: 'root',
 })
-export class SharedStatesService {
+export class SharedStatsService {
   //Variables.
   private previousPage = '';
 

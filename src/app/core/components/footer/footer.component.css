@@ -9,11 +9,11 @@
 }
 
 .footer a {
-  color: var(--primary);
+  color: var(--secondary);
   font-weight: 600;
   text-decoration: none;
 }
 
 .footer a:hover {
-  color: var(--hov-primary);
+  color: var(--hov-secondary);
 }

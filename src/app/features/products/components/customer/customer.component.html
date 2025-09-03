@@ -8,99 +8,138 @@
       {{'signUp.description' | translate}}
     </p>
   </div>
-  <form action="">
+  <form (ngSubmit)="onSubmit()" [formGroup]="customerForm">
     <div class="form-group row mb-3">
       <label class="form-group-label">
         {{'signUp.name' | translate}}
       </label>
       <div class="form-group col-md-6">
-        <input class="form-control" id="firstNameId" type="text" />
+        <input class="form-control" id="firstNameId" type="text" formControlName="firstName"
+          [ngClass]="{'is-invalid': (this.customerForm.get('firstName')?.touched) && !this.customerForm.get('firstName')?.valid}" />
         <label class="form-control-label" for="firstNameId">
           * {{'signUp.firstName' | translate}}
         </label>
         <span class="invalid-feedback">
-          <span>
+          <span *ngIf="this.customerForm.get('firstName')?.errors?.['required']">
             {{'signUp.firstNameWarning1' | translate}}
           </span>
-          <span>
+          <span *ngIf="this.customerForm.get('firstName')?.errors?.['minlength']">
             {{'signUp.firstNameWarning2' | translate}}
           </span>
         </span>
       </div>
       <div class="form-group col-md-6">
-        <input class="form-control" id="lastNameId" type="text" />
+        <input class="form-control" id="lastNameId" type="text" formControlName="lastName"
+          [ngClass]="{'is-invalid': (this.customerForm.get('lastName')?.touched) && !this.customerForm.get('lastName')?.valid}" />
         <label class="form-control-label" for="lastNameId">
           * {{'signUp.lastName' | translate}}
         </label>
         <span class="invalid-feedback">
-          <span>
-            {{'signUp.lastNameWarning1' | translate}}
+          <span *ngIf="this.customerForm.get('lastName')?.errors?.['required']">
+            {{'signUp.lastNameWarning' | translate}}
           </span>
-          <span>
-            {{'signUp.lastNameWarning2' | translate}}
+          <span *ngIf="this.customerForm.get('lastName')?.errors?.['maxlength']">
+            {{'signUp.maxLengthWarning' | translate}}
           </span>
         </span>
       </div>
     </div>
-    <div class="form-group row mb-3">
-      <div class="form-group col-md-6">
-        <label class="form-group-label" for="emailId">
-          * {{'signUp.email' | translate}}
-        </label>
-        <input class="form-control" id="emailId" type="email" />
-        <span class="invalid-feedback">
-          <span>
-            {{'signUp.emailWarning1' | translate}}
+    <div class="form-group row">
+      <div formGroupName="emailGroup" class="form-group row">
+      <label class="form-group-label">
+        {{'signUp.email' | translate}}
+      </label>
+        <div class="form-group col-md-6 mb-3">
+          <input class="form-control" id="emailId" type="email" formControlName="email"
+            [ngClass]="{'is-invalid': (this.customerForm.get('email')?.touched) && !this.customerForm.get('email')?.valid}" />
+            <label class="form-control-label" for="emailId">
+              * {{'signUp.email' | translate}}
+            </label>
+            <span class="invalid-feedback">
+            <span *ngIf="this.customerForm.get('email')?.errors?.['required']">
+              {{'signUp.emailWarning1' | translate}}
+            </span>
+            <span *ngIf="this.customerForm.get('email')?.errors?.['email']">
+              {{'signUp.emailWarning2' | translate}}
+            </span>
           </span>
-          <span>
-            {{'signUp.emailWarning2' | translate}}
+        </div>
+        <div class="form-group col-md-6 mb-3">
+          <input class="form-control" id="confirmEmailId" type="confirmEmail" formControlName="confirmEmail"
+            [ngClass]="{'is-invalid': (this.customerForm.get('confirmEmail')?.touched) && !this.customerForm.get('confirmEmail')?.valid}" />
+            <label class="form-control-label" for="confirmEmailId">
+              * {{'signUp.confirmEmail' | translate}}
+            </label>
+            <span class="invalid-feedback">
+            <span *ngIf="this.customerForm.get('confirmEmail')?.errors?.['required']">
+              {{'signUp.confirmEmailWarning' | translate}}
+            </span>
           </span>
-        </span>
+        </div>
       </div>
-      <div class="form-group col-md-6">
+      <div class="form-group mb-3">
         <label class="form-group-label" for="phoneId">
-          * {{'signUp.phone' | translate}}
+          {{this.customerForm.get('notification')?.value === "text" ? "* ": ""}}{{'signUp.phone' | translate}}
         </label>
-        <input class="form-control" id="phoneId" type="tel" />
+        <input class="form-control" id="phoneId" type="tel" formControlName="phone"
+          [ngClass]="{'is-invalid': (this.customerForm.get('phone')?.touched) && !this.customerForm.get('phone')?.valid}" />
         <span class="invalid-feedback">
-          <span>
+          <span *ngIf="this.customerForm.get('phone')?.errors?.['required']">
             {{'signUp.phoneWarning1' | translate}}
           </span>
-          <span>
+          <span *ngIf="this.customerForm.get('phone')?.errors?.['pattern']">
             {{'signUp.phoneWarning2' | translate}}
           </span>
         </span>
       </div>
-    </div>
-    <div class="form-group row mb-3">
-      <div class="col-md-12">
-        <div class="form-check">
+      <div class="form-group mb-3" id="notificationId">
+        <div class="form-check form-check-inline">
           <label class="form-check-label">
-            <input class="form-check-input" id="sendCatalogId" type="checkbox"> {{'signUp.sendCatalog' | translate}}
+            <input class="form-check-input" formControlName="notification"
+            type="radio" value="email" (click)="setNotification('email')">
+            {{'signUp.email' | translate}}
           </label>
         </div>
+        <div class="form-check form-check-inline">
+          <label class="form-check-label">
+            <input class="form-check-input" formControlName="notification"
+            type="radio" value="text" (click)="setNotification('text')">
+            {{'signUp.textMassage' | translate}}
+          </label>
+        </div>
+        <label class="form-control-label" for="notificationId">
+          * {{'signUp.notification' | translate}}
+        </label>
       </div>
     </div>
     <div class="form-group mb-3">
+        <div class="form-check ">
+          <label class="form-check-label">
+            <input class="form-check-input" id="sendCatalogId" type="checkbox" formControlName="sendCatalog">
+            {{'signUp.sendCatalog' | translate}}
+          </label>
+        </div>
+    </div>
+    <div *ngIf="this.customerForm.get('sendCatalog')?.value" class="form-group">
       <label class="form-group-label mb-3">
         {{'signUp.address' | translate}}
       </label>
       <div class="form-group mb-3" id="addressTypeId">
         <div class="form-check form-check-inline">
           <label class="form-check-label">
-            <input class="form-check-input" id="addressType1Id" type="radio" value="home" name="addressType">
+            <input class="form-check-input" formControlName="addressType" type="radio" value="home">
             {{'signUp.home' | translate}}
           </label>
         </div>
         <div class="form-check form-check-inline">
           <label class="form-check-label">
-            <input class="form-check-input" id="addressType1Id" type="radio" value="work" name="addressType">
+            <input class="form-check-input" formControlName="addressType" type="radio" value="work">
             {{'signUp.work' | translate}}
           </label>
         </div>
         <div class="form-check form-check-inline">
           <label class="form-check-label">
-            <input class="form-check-input" id="addressType1Id" type="radio" value="other" name="addressType">
+            <input class="form-check-input" formControlName="addressType" type="radio" value="other">
             {{'signUp.other' | translate}}
           </label>
         </div>
@@ -108,14 +147,18 @@
           * {{'signUp.addressType' | translate}}
         </label>
       </div>
-      <div class="form-group mb-3" id="adressId">
-        <input class="form-control" id="streetAddressId" type="text" />
+      <div class="form-group mb-3">
+        <input class="form-control" id="streetAddressId" type="text" formControlName="streetAddress"
+          [ngClass]="{'is-invalid': (this.customerForm.get('streetAddress')?.touched) && !this.customerForm.get('streetAddress')?.valid}" />
         <label class="form-control-label" for="streetAddressId">
           * {{'signUp.streetAddress' | translate}}
         </label>
         <span class="invalid-feedback">
-          <span>
-            {{'signUp.streetAddressWarning1' | translate}}
+          <span *ngIf="this.customerForm.get('streetAddress')?.errors?.['required']">
+            {{'signUp.streetAddressWarning' | translate}}
+          </span>
+          <span *ngIf="this.customerForm.get('streetAddress')?.errors?.['maxlength']">
+            {{'signUp.maxLengthWarning' | translate}}
           </span>
         </span>
       </div>
@@ -124,68 +167,100 @@
         <label class="form-control-label" for="streetAddress2Id">
           {{'signUp.streetAddressLine2' | translate}}
         </label>
+        <span class="invalid-feedback">
+          <span *ngIf="this.customerForm.get('streetAddress')?.errors?.['maxlength']">
+            {{'signUp.maxLengthWarning' | translate}}
+          </span>
+        </span>
       </div>
       <div class="form-group row mb-3">
         <div class="form-group col-12 col-md-6 col-lg-3">
-          <mat-form-field id="countryId">
+          <mat-form-field appearance="outline"
+            [ngClass]="{'is-invalid': (this.customerForm.get('country')?.touched) && !this.customerForm.get('country')?.valid}">
             <mat-label>
-              {{'signUp.countryPlaceholder' | translate}}
+              {{'signUp.country' | translate}}
             </mat-label>
-            <mat-select>
-              <mat-option *ngFor="let country of countries">
-                <img src="assets/images/{{country.flag_4x3}}" [alt]="country.name">
-                 {{country.name}}
+            <mat-select id="countryId" formControlName="country">
+              <mat-option *ngFor="let country of countries" value="{{country}}">
+                <div class="country-container">
+                  <img class="country-flag" [src]="country.flag_4x3" alt="country flag" />
+                  <span>{{country.name}}</span>
+                </div>
               </mat-option>
             </mat-select>
           </mat-form-field>
-          <label class="form-control-label" for="countryId">
-            * {{'signUp.country' | translate}}
-          </label>
           <span class="invalid-feedback">
-            <span>
-              {{'signUp.countryWarning1' | translate}}
+            <span *ngIf="this.customerForm.get('country')?.errors?.['required']">
+              {{'signUp.countryWarning' | translate}}
             </span>
           </span>
         </div>
         <div class="form-group col-12 col-md-6 col-lg-3">
-          <input class="form-control" id="cityId" type="text" />
+          <input class="form-control" id="cityId" type="text" formControlName="city"
+            [ngClass]="{'is-invalid': (this.customerForm.get('city')?.touched) && !this.customerForm.get('city')?.valid}" />
           <label class="form-control-label" for="cityId">
             * {{'signUp.city' | translate}}
           </label>
           <span class="invalid-feedback">
-            <span>
-              {{'signUp.cityWarning1' | translate}}
+            <span *ngIf="this.customerForm.get('city')?.errors?.['required']">
+              {{'signUp.cityWarning' | translate}}
+            </span>
+            <span *ngIf="this.customerForm.get('city')?.errors?.['maxlength']">
+              {{'signUp.maxLengthWarning' | translate}}
             </span>
           </span>
         </div>
         <div class="form-group col-12 col-md-6 col-lg-3">
-          <input class="form-control" id="stateId" type="text" />
+          <input class="form-control" id="provinceId" type="text" formControlName="province" required
+            [ngClass]="{'is-invalid': (this.customerForm.get('province')?.touched) && !this.customerForm.get('province')?.valid}" />
           <label class="form-control-label" for="streetAddress2Id">
-            * {{'signUp.stateProvince' | translate}}
+            * {{'signUp.province' | translate}}
           </label>
           <span class="invalid-feedback">
-            <span>
-              {{'signUp.stateProvinceWarning1' | translate}}
+            <span *ngIf="this.customerForm.get('province')?.errors?.['required']">
+              {{'signUp.provinceWarning' | translate}}
             </span>
           </span>
         </div>
         <div class="form-group col-12 col-md-6 col-lg-3">
-          <input class="form-control" id="zipCodeId" type="text" />
+          <input class="form-control" id="postalCodeId" type="text" formControlName="postalCode"
+            placeholder="example: 54987"
+            [ngClass]="{'is-invalid': (this.customerForm.get('postalCode')?.touched) && !this.customerForm.get('postalCode')?.valid}" />
           <label class="form-control-label" for="zipCodeId">
-            * {{'signUp.zipPostalCode' | translate}}
+            * {{'signUp.postalCode' | translate}}
           </label>
           <span class="invalid-feedback">
-            <span>
-              {{'signUp.zipPostalCodeWarning1' | translate}}
+            <span *ngIf="this.customerForm.get('postalCode')?.errors?.['required']">
+              {{'signUp.postalCodeWarning1' | translate}}
+            </span>
+            <span *ngIf="this.customerForm.get('postalCode')?.errors?.['pattern']">
+              {{'signUp.postalCodeWarning2' | translate}}
             </span>
           </span>
         </div>
       </div>
     </div>
     <div class="form-group justify-content-center mt-3">
-      <div class="col-md-6 text-center">
-        <button class="btn btn-primary py-2 px-5" type="submit">
+      <div class="text-center">
+        <button class="btn btn-primary py-2 px-5" type="submit" [title]="!(!customerForm.valid && this.customerForm.get('sendCatalog')?.value)
+          || (!this.customerForm.get('sendCatalog')?.value
+          && (!this.customerForm.get('firstName')?.valid
+          || !this.customerForm.get('lastName')?.valid
+          || !this.customerForm.get('email')?.valid
+          || !this.customerForm.get('phone')?.valid))?'Sign Up new Coustomer':'Disabled until the form is valid'"
+          [disabled]="(!customerForm.valid && this.customerForm.get('sendCatalog')?.value)
+                      || (!this.customerForm.get('sendCatalog')?.value
+                      && (!this.customerForm.get('firstName')?.valid
+                      || !this.customerForm.get('lastName')?.valid
+                      || !this.customerForm.get('email')?.valid
+                      || !this.customerForm.get('phone')?.valid))">
           {{'signUp.button' | translate}}
+        </button>
+        <button class="ms-2 btn btn-secondary py-2 px-5" type="button" (click)="populateTestData()">
+          Test data
+        </button>
+        <button class="ms-2 btn btn-secondary py-2 px-5" type="button" (click)="clearFields()">
+          Clear Fields
         </button>
       </div>
     </div>

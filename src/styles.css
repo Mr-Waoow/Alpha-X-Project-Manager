@@ -1,8 +1,12 @@
 :root {
-  --primary: #cd1d2a;
-  --soft-primary: #ad1e2847;
-  --light-primary: #c25960;
-  --dark-primary: #8c1a23;
+  --primary: #3d3d3d;
+  --soft-primary: #41414147;
+  --light-primary: #464646;
+  --dark-primary: #202020;
+  --secondary: #b11822;
+  --soft-secondary: #b1182247;
+  --light-secondary: #d63f49;
+  --dark-secondary: #92000a;
   --success: #28a745;
   --info: #17a2b8;
   --warning: #ffc107;
@@ -12,7 +16,8 @@
   --soft-dark: #2b28291a;
   --light-dark: #6d6769;
   --white: #fff;
-  --hov-primary: #b21d27;
+  --hov-primary: #1f1f1f;
+  --hov-secondary: #cc1925;
   --hov-success: #218838;
   --hov-info: #138496;
   --hov-warning: #d39e00;
@@ -42,6 +47,18 @@
   --medium-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   --big-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   --bs-card-inner-border-radius: 3px;
+  --mat-form-field-container-vertical-padding: 10px;
+  --mat-select-trigger-text-font-size: 1rem;
+  --mat-form-field-container-height: 46px;
+  --mat-select-panel-background-color: var(--white);
+  --sys-primary: var(--primary);
+  --sys-surface-variant: var(--primary);
+  --sys-outline: var(--primary);
+  --mdc-outlined-text-field-hover-outline-color: var(--bs-border-color);
+  --mdc-outlined-text-field-outline-color: var(--bs-border-color);
+  --mdc-outlined-text-field-focus-outline-color: var(--primary);
+  --mdc-outlined-text-field-focus-label-text-color: var(--primary);
+  --mat-select-focused-arrow-color: var(--primary);
 }
 
 section {
@@ -82,84 +99,18 @@ body {
   margin-bottom: 1rem;
 }
 
-/* select */
-.mat-mdc-form-field.form-control {
-  padding: 0 !important;
-}
-
-.mat-mdc-text-field-wrapper {
-  padding: 0 10px !important;
-}
-
-.mat-mdc-form-field div {
-  font-size: 14px !important;
-}
-
-.mat-mdc-form-field-infix {
-  min-height: auto  !important;
-  padding-bottom: 0 !important;
-}
-
-.mdc-floating-label {
-  font-size: 14px !important;
-}
-
-.mat-mdc-select-panel {
-  background-color: var(--white) !important;
-}
-
-.mat-mdc-option {
-  justify-content: space-between !important;
-  padding: 0 10px !important;
-}
-
-.mat-pseudo-checkbox-minimal.mat-pseudo-checkbox-checked::after {
-  width: 10px !important;
-}
-
-.mat-mdc-option>* {
-  margin: 0 !important;
-  background-color: transparent !important;
-}
-
-.mat-mdc-option>span {
+.country-container {
   display: flex;
-  align-items: center;
-  gap: 1rem;
-  font-size: 16px !important;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: var(--mat-select-trigger-text-font-size);
 }
 
-.mat-mdc-option>span img {
-  width: 1rem;
-}
-
-.mdc-text-field--filled:not(.mdc-text-field--disabled) {
-  background-color: transparent !important;
-}
-
-.mdc-floating-label.mat-mdc-floating-label.mdc-floating-label--float-above,
-.mdc-floating-label.mat-mdc-floating-label.mdc-floating-label--float-above+.mat-mdc-select .mat-mdc-select-arrow {
-  color: var(--primary) !important;
+.country-flag {
+  width: 1.3rem;
 }
 
 
-.mat-mdc-option.mdc-list-item--selected.mat-mdc-option-active {
-  background-color: var(--soft-primary) !important;
-}
-
-.mat-mdc-option.mdc-list-item--selected.mat-mdc-option-active>*,
-.mat-mdc-option.mdc-list-item--selected.mat-mdc-option-active .mat-pseudo-checkbox-minimal.mat-pseudo-checkbox-checked::after {
-  color: var(--light) !important;
-}
-
-
-.mdc-line-ripple::after {
-  border-bottom-color: var(--primary) !important;
-}
-
-.mat-mdc-form-field-subscript-wrapper.mat-mdc-form-field-bottom-align {
-  display: none;
-}
 
 /* button */
 
@@ -168,38 +119,104 @@ body {
   font-weight: 500 !important;
 }
 
-.btn-outline-primary {
-  background-color: var(--light) !important;
-  color: var(--primary) !important;
-  border: 1px solid var(--primary) !important;
+.btn.btn-primary {
+  --bs-btn-color:  var(--white);
+  --bs-btn-bg: var(--primary);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-hover-bg: var(--hov-primary);
+  --bs-btn-hover-border-color: var(--hov-primary);
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-bg: var(--dark-primary);
+  --bs-btn-active-border-color: var(--dark-primary);
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: var(--white);
+  --bs-btn-disabled-bg: var(--primary);
+  --bs-btn-disabled-border-color: var(--primary);
 }
 
-.btn-outline-primary:hover {
-  background-color: var(--primary) !important;
-  border: 1px solid var(--primary) !important;
-  color: var(--light) !important;
+.btn.btn-outline-primary {
+  --bs-btn-color: var(--primary);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--primary);
+  --bs-btn-hover-border-color: var(--primary);
+  --bs-btn-focus-shadow-rgb: 13, 110, 253;
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-bg: var(--hov-primary);
+  --bs-btn-active-border-color: var(--hov-primary);
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: var(--primary);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--primary);
+  --bs-gradient: none;
 }
 
-.btn-outline-primary:active {
-  background-color: var(--light) !important;
-  border: 1px solid var(--primary) !important;
-  color: var(--primary) !important;
+.btn.btn-secondary {
+  --bs-btn-color:  var(--white);
+  --bs-btn-bg: var(--secondary);
+  --bs-btn-border-color: var(--secondary);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-hover-bg: var(--hov-secondary);
+  --bs-btn-hover-border-color: var(--hov-secondary);
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-bg: var(--dark-secondary);
+  --bs-btn-active-border-color: var(--dark-secondary);
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: var(--white);
+  --bs-btn-disabled-bg: var(--secondary);
+  --bs-btn-disabled-border-color: var(--secondary);
 }
 
-.btn-primary {
-  background-color: var(--primary) !important;
-  color: var(--light) !important;
-  border: 1px solid var(--primary) !important;
+.btn.btn-outline-secondary {
+  --bs-btn-color: var(--secondary);
+  --bs-btn-border-color: var(--secondary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--secondary);
+  --bs-btn-hover-border-color: var(--secondary);
+  --bs-btn-focus-shadow-rgb: 13, 110, 253;
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-bg: var(--secondary);
+  --bs-btn-active-border-color: var(--secondary);
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: var(--secondary);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--secondary);
+  --bs-gradient: none;
 }
 
-.btn-primary:hover {
-  background-color: var(--hov-primary) !important;
-  border: 1px solid var(--hov-primary) !important;
+.btn.btn-outline-secondary-primary {
+  --bs-btn-color: var(--primary);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--secondary);
+  --bs-btn-hover-border-color: var(--secondary);
+  --bs-btn-focus-shadow-rgb: 13, 110, 253;
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-bg: var(--hov-secondary);
+  --bs-btn-active-border-color: var(--hov-secondary);
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: var(--secondary);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--secondary);
+  --bs-gradient: none;
 }
 
-.btn-primary:active {
-  background-color: var(--primary) !important;
-  border: 1px solid var(--primary) !important;
+.btn.btn-outline-primary-secondary {
+  --bs-btn-color: var(--secondary);
+  --bs-btn-border-color: var(--secondary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--primary);
+  --bs-btn-hover-border-color: var(--primary);
+  --bs-btn-focus-shadow-rgb: 13, 110, 253;
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-bg: var(--hov-primary);
+  --bs-btn-active-border-color: var(--hov-primary);
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: var(--primary);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--primary);
+  --bs-gradient: none;
 }
 
 .card .link {
@@ -245,5 +262,5 @@ body {
   font-size: 14px;
   margin-top: 2px;
   margin-inline-start: 3px;
-  color: var(--light-dark);
+  color: var(--light-primary);
 }

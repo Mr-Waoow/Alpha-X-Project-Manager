@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { SharedStatesService } from '../../services/shared-states.service';
+import { SharedStatsService } from '../../services/shared-stats.service';
 
 @Component({
   selector: 'x-nav-bar',
@@ -21,21 +21,21 @@ export class NavBarComponent {
   }
   set selectedLang(value: string) {
     this._selectedLang = value;
-    this.sharedStatesService.setChoosenLang(value);
+    this.sharedStatsService.setChoosenLang(value);
   }
 
   //Constructor.
-  constructor(private sharedStatesService: SharedStatesService) {}
+  constructor(private sharedStatsService: SharedStatsService) {}
   //Lifecycle hook.
 
   ngOnInit(): void {
-    this.sharedStatesService.getLanguages().subscribe({
+    this.sharedStatsService.getLanguages().subscribe({
       next: (langs) => {
         this.translateGetLangs = langs;
       },
       error: (error) => console.error('Error in getting languages', error),
     });
-    this.sharedStatesService.getCookies().subscribe({
+    this.sharedStatsService.getCookies().subscribe({
       next: (lang) => {
         if (
           lang['language'] === null ||

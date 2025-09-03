@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
-import { SharedStatesService } from '../../core/services/shared-states.service';
+import { SharedStatsService } from '../../core/services/shared-stats.service';
 
 @Component({
   templateUrl: './products.component.html',
@@ -12,10 +12,10 @@ export class ProductsComponent implements OnInit, OnDestroy {
   subscriptionCookie!: Subscription;
   errorMessage!: string;
 
-  constructor(private sharedStatesService:SharedStatesService, private router: Router) {}
+  constructor(private sharedStatsService:SharedStatsService, private router: Router) {}
 
   ngOnInit(): void {
-    this.subscriptionCookie = this.sharedStatesService.getCookies().subscribe({
+    this.subscriptionCookie = this.sharedStatsService.getCookies().subscribe({
       next: (cookies) => {
         this.language = cookies['language']
       },
@@ -24,7 +24,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
   }
 
   onBack(): void {
-    this.router.navigate([this.sharedStatesService.getPreviousPage()]);
+    this.router.navigate([this.sharedStatsService.getPreviousPage()]);
   }
 
   ngOnDestroy(): void {

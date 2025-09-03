@@ -1,7 +1,7 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { SharedStatesService } from '../../../../core/services/shared-states.service';
+import { SharedStatsService } from '../../../../core/services/shared-stats.service';
 import { IProduct } from '../../../../shared/models/iproduct';
 import { ProductService } from '../../services/product.service';
 
@@ -18,7 +18,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
   constructor(
     private productService: ProductService,
-    private sharedStatesService: SharedStatesService,
+    private sharedStatsService: SharedStatsService,
     private route: ActivatedRoute
   ) {}
 
@@ -31,7 +31,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       },
       error: (err) => (this.errorMessage = err),
     });
-    this.sharedStatesService.setPreviousPage('/products');
+    this.sharedStatsService.setPreviousPage('/products');
   }
 
   ngOnDestroy(): void {
