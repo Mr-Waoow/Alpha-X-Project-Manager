@@ -12,6 +12,6 @@ export class PreloadComponent implements OnInit {
   ngOnInit() {
     setTimeout(() => {
       this.isIntiated = true;
-    }, 3000);
+    }, 1000);
   }
 }
